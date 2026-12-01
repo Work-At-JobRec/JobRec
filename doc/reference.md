@@ -77,6 +77,7 @@ All routes except `GET /api/version` require `Authorization: Bearer <Auth0 acces
 | --- | --- | --- | --- |
 | GET | `/api/jobs` | Ranked job recommendations for the signed-in user | Implemented |
 | GET | `/api/jobs/<job_id>` | One job, with match details | Implemented |
+| POST | `/api/jobs/<job_id>/report` | Report a listing; hides it from this user's recommendations | Implemented |
 | GET | `/api/profile` | The user's parsed profile and processing state | Implemented |
 | DELETE | `/api/profile/skills` | Remove one skill from the profile | Implemented |
 | POST | `/upload` | Upload a resume (PDF or DOCX) and start parsing | Implemented; not proxied by nginx on `main` (see note) |
@@ -91,7 +92,7 @@ All routes except `GET /api/version` require `Authorization: Bearer <Auth0 acces
 | POST | `/api/run_scraper` | Start a scrape | Disabled (always `401`); use the `scrape_all` CLI |
 | GET | `/` | None | `404` (after the token check) |
 
-Note: nginx forwards only `/api/*` to the backend, so on the hosted site `POST /upload` does not reach Flask (Issue #176, PR #182). The frontend also calls `POST /api/jobs/<job_id>/report`, which has no backend route yet (Issue #179).
+Note: nginx forwards only `/api/*` to the backend, so on the hosted site `POST /upload` does not reach Flask (Issue #176, PR #182).
 
 ### `GET /api/jobs`
 
@@ -126,7 +127,17 @@ Note: nginx forwards only `/api/*` to the backend, so on the hosted site `POST /
 | --- | --- |
 | Path parameter | `job_id`: the `id` from `/api/jobs` |
 | Query parameters | `desired_salary` (optional, as above) |
-| Responses | `200` job object (same fields as above); `404 {"error": "Job not found"}`; `400` bad `desired_salary`; `401` |
+| Responses | `200` job object (same fields as above, plus `reported`: whether this user reported it); `404 {"error": "Job not found"}`; `400` bad `desired_salary`; `401` |
+
+### `POST /api/jobs/<job_id>/report`
+
+Stores an anonymous report in `job_reports` and hides the job from this user's `/api/jobs` results (and Bookmarks) through `hidden_jobs`. Other users still see it. No table stores a user id or links a report to the person who sent it: per-user rows hold only HMAC-SHA256 hashes keyed with `REPORT_HASH_KEY`. Code: `app/jobrec/reports.py`.
+
+| Item | Value |
+| --- | --- |
+| Body (JSON) | `reason`: `closed`, `inaccurate`, `harmful`, `compatibility` or `other`; `details`: required for `other` (at most 1000 characters), ignored otherwise |
+| Spam check | A user who has reported 10 jobs (`REPORT_LIMIT`) in the last hour (`REPORT_WINDOW`) is on hold: further reports get `429` and store nothing until the hour passes. Counted in `report_rate`, which keeps only the last hour |
+| Responses | `201 {"reported": true}` saved; `200 {"reported": true}` this user already reported the job (nothing new stored); `400` bad reason or details; `404` unknown job; `429` on hold; `401` |
 
 ### `GET /api/profile`
 
@@ -197,6 +208,7 @@ Read from the process environment and from `app/.env` (via `python-dotenv`).
 | `AUTH0_AUDIENCE` | `auth.py` | yes | none | Auth0 API identifier |
 | `RESUME_FOLDER` | `app.py` | no | `uploads` | Directory for uploaded resumes |
 | `APP_BASE_URL` | `app.py` (only when run as `python -m jobrec.app`) | for local runs | none | `http://localhost:5001`; port defaults to 5001 |
+| `REPORT_HASH_KEY` | `reports.py` | yes in production | development key (logs a warning) | Long random secret for the report hashes. Never change it once set: a new key makes every user's reported jobs reappear |
 | `DEV` | `app.py` | no | unset | When set, every `user_info` row is deleted at startup |
 | `JOBREC_LLM_MODEL` | `llm_scraper.py` | no | `gpt-5.2` | Model for the LLM fallback scraper |
 | `JOBREC_LLM_MAX_CALLS` | `llm_scraper.py` | no | `300` | Model calls allowed in one scrape run across every `llm` source; cached pages do not count. A careers page that renders with JavaScript is read from its schema.org `JobPosting` data, then its `sitemap.xml`, before the model is used |
@@ -288,6 +300,36 @@ Tables are created by SQLAlchemy (`Base.metadata.create_all` and `ensure_job_lis
 | `user_id` | String | no | PK | Auth0 `sub` claim |
 | `skills` | JSON | yes | | The whole `UserInfo` profile (mapped as the `info` attribute) |
 | `done_processing` | Boolean | yes | | `false` while a resume is being parsed |
+
+### `job_reports`
+
+Append-only log of listing reports. Anonymous: there is no user column, and only the date is kept. The app never edits or deletes rows.
+
+| Column | Type | Null | Key | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Integer | no | PK | Auto-increment |
+| `job_id` | String(512) | no | index | The API job id (`<source>-<source_job_id>`) |
+| `reason` | String(32) | no | | One of the report reason codes |
+| `details` | Text | yes | | Text from the "Other" box; null for other reasons |
+| `reported_on` | Date | no | | The day the report was sent (UTC), no time of day |
+
+### `hidden_jobs`
+
+Jobs each user reported, left out of that user's recommendations. Holds no user id, job id or time.
+
+| Column | Type | Null | Key | Meaning |
+| --- | --- | --- | --- | --- |
+| `key` | String(64) | no | PK | HMAC-SHA256 of (user, job) keyed with `REPORT_HASH_KEY` |
+
+### `report_rate`
+
+Recent reports for the hourly limit. Holds no user id or job id; rows older than an hour are deleted.
+
+| Column | Type | Null | Key | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Integer | no | PK | Auto-increment |
+| `user_key` | String(64) | no | index | HMAC-SHA256 of the user keyed with `REPORT_HASH_KEY` |
+| `reported_at` | DateTime (tz) | no | index | When the report was sent (UTC) |
 
 ### Relationships
 

@@ -8,27 +8,6 @@ import { compatibilityColor, fetchJob, reportJob } from "../api/jobs.js";
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser.ts";
 import ReportListingModal from "../components/ReportListingModal.jsx";
 
-// Remembers which jobs this browser has reported so the button stays "Report Listed".
-// Once the backend stores reports, the job API could return a `reported` flag instead.
-const REPORTED_KEY = "reportedJobs";
-
-function loadReported() {
-  try {
-    return JSON.parse(localStorage.getItem(REPORTED_KEY)) || [];
-  } catch {
-    return [];
-  }
-}
-
-function saveReported(id) {
-  try {
-    const ids = loadReported();
-    if (!ids.includes(id)) localStorage.setItem(REPORTED_KEY, JSON.stringify([...ids, id]));
-  } catch {
-    // Storage unavailable; the button still updates for this visit.
-  }
-}
-
 function Requirement({ text, skill, met }) {
   return (
     <li className="text-2xl my-2">
@@ -82,14 +61,18 @@ export default function JobDetail() {
   const [job, setJob] = useState(undefined);
   const [error, setError] = useState(null);
   const [reporting, setReporting] = useState(false);
-  const [reported, setReported] = useState(() => loadReported().includes(id));
+  // Whether this user already reported the job; the job API says so in `reported`
+  const [reported, setReported] = useState(false);
   const { getAccessTokenSilently, isAuthenticated, isLoading } = useAuthenticatedUser();
 
 
   const fetchJob_wrapper = useCallback(async () => {
     const accessToken = await getAccessTokenSilently();
     fetchJob(id, accessToken)
-      .then(setJob)
+      .then((loaded) => {
+        setJob(loaded);
+        setReported(Boolean(loaded?.reported));
+      })
       .catch((err) => {
         console.error(err);
         setError("Couldn't load this job. Is the backend running?");
@@ -99,7 +82,7 @@ export default function JobDetail() {
   useEffect(() => {
     setJob(undefined);
     setError(null);
-    setReported(loadReported().includes(id));
+    setReported(false);
     if (isLoading) return;
     if (!isAuthenticated) {
       setError("Sign in to view this job.");
@@ -216,8 +199,8 @@ export default function JobDetail() {
       {reporting && (
         <ReportListingModal
           onSubmit={async (report) => {
+            // Saved on the backend: the job is also hidden from this user's Jobs list from now on
             await reportJob(id, report, await getAccessTokenSilently());
-            saveReported(id);
             setReported(true);
           }}
           onClose={() => setReporting(false)}
