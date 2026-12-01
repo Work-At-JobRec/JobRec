@@ -303,7 +303,7 @@ Tables are created by SQLAlchemy (`Base.metadata.create_all` and `ensure_job_lis
 
 ### `job_reports`
 
-Append-only log of listing reports. Anonymous: there is no user column, and only the date is kept. The app never edits or deletes rows.
+Log of listing reports. Anonymous: there is no user column, and only the date is kept. The app only adds rows; delete a job's reports once they are dealt with using the `review_reports` CLI below.
 
 | Column | Type | Null | Key | Meaning |
 | --- | --- | --- | --- | --- |
@@ -426,6 +426,14 @@ The Ashby board is fetched once per organization per run. Greenhouse board token
 | `MASS_CLOSURE_MIN_CHECKED` | 20 | `job_pruning` | If at least 20 listings on one host are checked and more than half look closed, none of that host's listings are deleted |
 
 Deleting a listing also deletes its `job_listing_skills` rows.
+
+### CLI: `python -m jobrec.review_reports` (run from `app/`)
+
+| Command | Effect |
+| --- | --- |
+| `review_reports` (or `review_reports list`) | Report counts by job and reason, most reported first, plus the text of every "Other" report |
+| `review_reports resolve <job_id>` | Dry run: how many reports that job has |
+| `review_reports resolve <job_id> --delete` | Deletes that job's rows from `job_reports`. Users who reported it keep it hidden |
 
 ### CLI: `python -m jobrec.prune_jobs` (run from `app/`)
 

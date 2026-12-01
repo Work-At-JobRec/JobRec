@@ -193,3 +193,25 @@ def test_a_different_key_cannot_find_the_hidden_jobs(engine, monkeypatch):
     assert has_reported(engine, "u", "job1")
     monkeypatch.setenv("REPORT_HASH_KEY", "other-key")
     assert not has_reported(engine, "u", "job1")
+
+
+def test_resolving_deletes_only_that_jobs_reports(client, engine, capsys):
+    from jobrec.review_reports import main
+
+    report(client, "test-job1", headers=ALICE)
+    report(client, "test-job1", headers=BOB, reason="other", details="Scam")
+    report(client, "test-job2", headers=ALICE)
+
+    assert main(["list"], engine=engine) == 0
+    listed = capsys.readouterr().out
+    assert "test-job1" in listed and "Scam" in listed
+
+    # Dry run by default: nothing deleted
+    assert main(["resolve", "test-job1"], engine=engine) == 0
+    assert sorted(job for job, _, _ in report_counts(engine)) == ["test-job1", "test-job1", "test-job2"]
+
+    assert main(["resolve", "test-job1", "--delete"], engine=engine) == 0
+    assert "Deleted 2 reports" in capsys.readouterr().out
+    assert [job for job, _, _ in report_counts(engine)] == ["test-job2"]
+    # The reporters still don't see the job again
+    assert "test-job1" not in job_ids(client, ALICE)

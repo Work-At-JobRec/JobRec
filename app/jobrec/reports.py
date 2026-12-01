@@ -2,8 +2,9 @@
 
 No table stores a user id, and nothing in the database links a report to the person who sent it:
 
-- ``job_reports`` is an append-only log of every report: which job, why, and the date (no time
-  of day). It has no user column. Rows are never edited or deleted by the app.
+- ``job_reports`` is a log of every report: which job, why, and the date (no time of day). It has
+  no user column. The app only adds rows; once a job's reports have been dealt with, delete them
+  with ``python -m jobrec.review_reports resolve <job_id> --delete``.
 - ``hidden_jobs`` lets a user stop seeing jobs they reported. Each row is only a keyed hash of
   (user, job), so the table holds no user id, no job id and no time. To check a job the app
   recomputes the hash; without the server's REPORT_HASH_KEY the rows can't be traced back.
@@ -173,6 +174,32 @@ def hidden_keys(session: Session, user_id: str, job_ids: list[str]) -> set[str]:
         chunk = key_list[start : start + 500]
         found.update(session.scalars(select(HiddenJobTable.key).where(HiddenJobTable.key.in_(chunk))))
     return {keys[key] for key in found}
+
+
+def resolve_reports(engine: Engine, job_id: str, dry_run: bool = True) -> int:
+    """Deletes every report of a job once it has been dealt with; returns how many there were.
+
+    With dry_run (the default) nothing is deleted. Users who reported the job keep it hidden.
+    """
+    with Session(engine) as session:
+        count = session.scalar(
+            select(func.count()).select_from(JobReportTable).where(JobReportTable.job_id == job_id)
+        )
+        if not dry_run:
+            session.execute(delete(JobReportTable).where(JobReportTable.job_id == job_id))
+            session.commit()
+    return count
+
+
+def other_details(engine: Engine) -> list[tuple[str, date, str]]:
+    """(job id, date, text) for every "Other" report, oldest first."""
+    with Session(engine) as session:
+        rows = session.execute(
+            select(JobReportTable.job_id, JobReportTable.reported_on, JobReportTable.details)
+            .where(JobReportTable.reason == "other")
+            .order_by(JobReportTable.reported_on, JobReportTable.id)
+        )
+        return [(job_id, reported_on, details) for job_id, reported_on, details in rows]
 
 
 def report_counts(engine: Engine) -> list[tuple[str, str, int]]:
