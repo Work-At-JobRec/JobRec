@@ -24,8 +24,8 @@ export default function Navbar() {
     <header
       className={`bg-black text-white grid ${
         isAuthenticated
-          ? "grid-cols-[1.5fr_1fr_1fr_1fr_1fr]"
-          : "grid-cols-[1.5fr_1fr_1fr_1fr]"
+          ? "grid-cols-[1.5fr_1fr_1fr_1fr]"
+          : "grid-cols-[1.5fr_1fr_1fr]"
       } items-center py-2.5 px-[18px] min-h-[58px] w-full`}
     >
       <Link
@@ -37,10 +37,6 @@ export default function Navbar() {
 
       <NavLink to="/jobs" className={navLinkClass}>
         Jobs
-      </NavLink>
-
-      <NavLink to="/search" className={navLinkClass}>
-        Search
       </NavLink>
 
       {!isLoading && (

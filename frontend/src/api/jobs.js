@@ -4,6 +4,7 @@ export async function fetchJobs(accessToken, params = {}) {
   const query = new URLSearchParams();
   if (params.desiredSalary != null) query.set("desired_salary", params.desiredSalary);
   if (params.location) query.set("location", params.location);
+  if (params.pageSize != null) query.set("page_size", params.pageSize);
   const suffix = query.size ? `?${query}` : "";
   const res = await fetch(`/api/jobs${suffix}`, {
     headers: { Authorization: `Bearer ${accessToken}` },
