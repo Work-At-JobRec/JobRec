@@ -303,7 +303,7 @@ def test_persistence(tmp_path):
     personal_data = {
         "name": "Kanade Yoisaki",
         "email": "k@gmail.com",
-        "address": "here",
+        "location": "West Lafayette, IN",
         "phone": "(555) 393-9393",
     }
     with patch("jobrec.app.engine", test_engine):
@@ -322,7 +322,7 @@ def test_persistence(tmp_path):
     assert response.status_code == 200
     data = UserInfo.model_validate(response.get_json().get("user_info"))
     assert not (data is None)
-    assert data.location == personal_data.get("address")
+    assert data.location == personal_data.get("location")
     assert data.email == personal_data.get("email")
     assert data.name == personal_data.get("name")
     assert data.phone == personal_data.get("phone")
