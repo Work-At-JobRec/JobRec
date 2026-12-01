@@ -309,22 +309,33 @@ export default function EditProfileModal({ profile, initialSection, onSave, onCl
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-4">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-4"
+      // Clicking the grey backdrop closes the popup. Only when the press starts on the backdrop itself,
+      // so dragging to select text inside the popup and releasing outside doesn't close it.
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Edit profile"
         className="zoom-in relative flex w-full max-w-[520px] max-h-[70vh] flex-col rounded-2xl border-[1.5px] border-black bg-[#fcfcfc]"
       >
-        <div className="flex items-center justify-between px-6 pt-5 pb-3">
-          <h2 className="m-0 text-2xl font-bold">Edit Profile</h2>
+        {/* Empty left column the same width as the close button keeps the title centered on the popup */}
+        <div className="grid grid-cols-[28px_1fr_28px] items-center px-6 pt-5 pb-3">
+          <span aria-hidden="true" />
+          <h2 className="m-0 text-center text-[32px] font-bold">Edit Profile</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="w-7 h-7 inline-flex items-center justify-center rounded-full text-xl leading-none text-black hover:text-[#ff2d8d] transition-colors cursor-pointer"
+            className="w-7 h-7 inline-flex items-center justify-center rounded-full text-black hover:text-[#ff2d8d] transition-colors cursor-pointer"
           >
-            ×
+            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
           </button>
         </div>
 
@@ -398,7 +409,7 @@ export default function EditProfileModal({ profile, initialSection, onSave, onCl
           </Section>
         </div>
 
-        <div className="flex flex-col items-center gap-2 border-t border-[#e2e2e2] px-6 py-4">
+        <div className="flex flex-col items-center gap-2 px-6 py-4">
           {error && <p role="alert" className="m-0 text-sm text-red-600">{error}</p>}
           <button
             type="button"
