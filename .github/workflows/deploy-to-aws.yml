@@ -67,7 +67,7 @@ jobs:
                 cd ../app/
                 # add uWSGI here so windows compatibility is preserved in dev environments
                 poetry add uwsgi
-                poetry install
+                poetry install --without dev
                 sudo cp -f deploy/jobrec.service /etc/systemd/system/jobrec.service
                 sudo cp -f deploy/*.service /etc/systemd/system
                 sudo cp -f deploy/*.timer /etc/systemd/system/
