@@ -13,6 +13,8 @@ export default function ReportListingModal({ onSubmit, onClose }) {
   const [reason, setReason] = useState(null);
   const [details, setDetails] = useState("");
   const [status, setStatus] = useState("idle"); // idle | submitting | error | submitted
+  // Shown when sending fails; the spam hold explains itself, anything else gets the generic text
+  const [errorText, setErrorText] = useState("");
 
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
@@ -31,6 +33,7 @@ export default function ReportListingModal({ onSubmit, onClose }) {
       setStatus("submitted");
     } catch (err) {
       console.error(err);
+      setErrorText(err.userMessage ?? "Couldn't send your report. Please try again.");
       setStatus("error");
     }
   };
@@ -92,7 +95,7 @@ export default function ReportListingModal({ onSubmit, onClose }) {
             </div>
             {status === "error" && (
               <p className="m-0 mt-4 text-center text-lg text-[#C0504D]">
-                Couldn't send your report. Please try again.
+                {errorText}
               </p>
             )}
             <div className="flex justify-center mt-8">

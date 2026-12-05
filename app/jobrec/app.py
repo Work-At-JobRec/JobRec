@@ -42,6 +42,7 @@ from jobrec.bookmarks import (
     remove_bookmark,
 )
 from jobrec.jobs import MAX_JOB_RESULTS, MAX_PAGE_SIZE, get_jobs, get_job
+from jobrec.reports import InvalidReport, has_reported, report_job, validate_report
 from jobrec.auth import require_auth, get_user_id
 import importlib
 import logging
@@ -319,7 +320,30 @@ def job_detail_api(job_id: str):
     job = get_job(job_id, engine, get_user_id(), desired_salary)
     if job is None:
         return jsonify(error="Job not found"), 404
+    job["reported"] = has_reported(engine, get_user_id(), job_id)
     return jsonify(job)
+
+
+# Report a job listing. The report itself is stored anonymously; the job is hidden from
+# this user's recommendations. More than REPORT_LIMIT reports in an hour puts the user on hold.
+@app.route("/api/jobs/<job_id>/report", methods=["POST"])
+@require_auth
+def report_job_api(job_id: str):
+    user_id = get_user_id()
+    body = request.get_json(silent=True) or {}
+    try:
+        reason, details = validate_report(body.get("reason"), body.get("details"))
+    except InvalidReport as err:
+        return jsonify(error=str(err)), 400
+    if get_job(job_id, engine, user_id) is None:
+        return jsonify(error="Job not found"), 404
+    result = report_job(engine, user_id, job_id, reason, details)
+    if result.status == "on_hold":
+        logger.warning("Report limit reached; holding further reports from this user for now")
+        return jsonify(error="Too many reports in the last hour. Please try again later."), 429
+    if result.status == "already_reported":
+        return jsonify(reported=True), 200
+    return jsonify(reported=True), 201
 
 
 @app.route("/api/bookmarks")
