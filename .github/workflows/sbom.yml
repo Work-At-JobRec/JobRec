@@ -1,7 +1,7 @@
 # Generates doc/SBOM.json, a CycloneDX software bill of materials, with Syft,
 # and scans it with Grype into doc/vulnerability-report.txt.
 # The SBOM lists the packages installed for the production build (backend Poetry
-# environment without the dev group, and frontend node_modules) with their
+# environment, main group only, and frontend node_modules) with their
 # versions and licenses; see .syft.yaml. The scan only reports: findings are
 # reviewed in doc/sbom-status.md and never fail the build.
 # On main both files are committed back whenever a component or a finding changes.
@@ -39,7 +39,7 @@ jobs:
         python -m pip install --upgrade pip poetry
         cd app
         poetry config virtualenvs.in-project true
-        poetry install --no-root --no-interaction --without dev
+        poetry install --no-root --no-interaction --only main
 
     - name: Set up Node 20
       uses: actions/setup-node@v4
