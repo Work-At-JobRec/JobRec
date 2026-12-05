@@ -1,22 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { STATE_SELECT_STYLE, US_STATES, joinLocation, splitLocation } from "../utils/location.js";
 
 const ACCENT = "#E75A8F";
-
-const US_STATES = [
-  ["AL", "Alabama"], ["AK", "Alaska"], ["AZ", "Arizona"], ["AR", "Arkansas"],
-  ["CA", "California"], ["CO", "Colorado"], ["CT", "Connecticut"], ["DE", "Delaware"],
-  ["DC", "District of Columbia"], ["FL", "Florida"], ["GA", "Georgia"], ["HI", "Hawaii"],
-  ["ID", "Idaho"], ["IL", "Illinois"], ["IN", "Indiana"], ["IA", "Iowa"],
-  ["KS", "Kansas"], ["KY", "Kentucky"], ["LA", "Louisiana"], ["ME", "Maine"],
-  ["MD", "Maryland"], ["MA", "Massachusetts"], ["MI", "Michigan"], ["MN", "Minnesota"],
-  ["MS", "Mississippi"], ["MO", "Missouri"], ["MT", "Montana"], ["NE", "Nebraska"],
-  ["NV", "Nevada"], ["NH", "New Hampshire"], ["NJ", "New Jersey"], ["NM", "New Mexico"],
-  ["NY", "New York"], ["NC", "North Carolina"], ["ND", "North Dakota"], ["OH", "Ohio"],
-  ["OK", "Oklahoma"], ["OR", "Oregon"], ["PA", "Pennsylvania"], ["RI", "Rhode Island"],
-  ["SC", "South Carolina"], ["SD", "South Dakota"], ["TN", "Tennessee"], ["TX", "Texas"],
-  ["UT", "Utah"], ["VT", "Vermont"], ["VA", "Virginia"], ["WA", "Washington"],
-  ["WV", "West Virginia"], ["WI", "Wisconsin"], ["WY", "Wyoming"],
-];
 
 const PROFICIENCY = [
   [1, "1 – Basic"],
@@ -24,25 +9,6 @@ const PROFICIENCY = [
   [3, "3 – Advanced"],
   [4, "4 – Expert"],
 ];
-
-// "West Lafayette, IN" or "West Lafayette, Indiana" -> { city, state: "IN" }.
-// Anything else stays whole in the city box so nothing the parser found is lost.
-function splitLocation(location) {
-  const text = (location ?? "").trim();
-  const comma = text.lastIndexOf(",");
-  if (comma !== -1) {
-    const tail = text.slice(comma + 1).trim().toLowerCase();
-    const match = US_STATES.find(
-      ([abbr, name]) => abbr.toLowerCase() === tail || name.toLowerCase() === tail
-    );
-    if (match) return { city: text.slice(0, comma).trim(), state: match[0] };
-  }
-  return { city: text, state: "" };
-}
-
-function joinLocation(city, state) {
-  return [city.trim(), state].filter(Boolean).join(", ");
-}
 
 const inputClass =
   "w-full min-w-0 rounded-full border-[1.5px] border-black bg-white px-3 py-1 text-base outline-none focus:border-[#E75A8F]";
@@ -357,7 +323,8 @@ export default function EditProfileModal({ profile, initialSection, onSave, onCl
                   value={form.state}
                   onChange={(e) => update("state")(e.target.value)}
                   aria-label="State"
-                  className={`${inputClass} w-[84px] cursor-pointer`}
+                  className={`${inputClass} w-[84px] appearance-none cursor-pointer pr-7`}
+                  style={STATE_SELECT_STYLE}
                 >
                   <option value="">State</option>
                   {US_STATES.map(([abbr, stateName]) => (

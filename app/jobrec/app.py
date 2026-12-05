@@ -143,14 +143,14 @@ def complete_onboarding():
             user_info.name = request.form.get("name")
             user_info.email = request.form.get("email")
             user_info.phone = request.form.get("phone")
-            user_info.location = request.form.get("address")
+            user_info.location = request.form.get("location")
             user_info_raw.info = user_info.model_dump()
         except:
             new_user_personals = UserInfo(
                 name=request.form.get("name"),
                 email=request.form.get("email"),
                 phone=request.form.get("phone"),
-                location=request.form.get("address"),
+                location=request.form.get("location"),
                 skills=[],
                 education=[],
                 projects=[],
