@@ -1,9 +1,19 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ClockIcon, DollarIcon, PinIcon } from "./Icons.jsx";
-import { compatibilityColor } from "../api/jobs.js";
+import { compatibilityColor, skillsMatchedText } from "../api/jobs.js";
 
 // One job in a results list; links to its detail page.
 export default function JobCard({ job }) {
+  const navigate = useNavigate();
+  const skillsText = skillsMatchedText(job);
+  // The card is already a link to the job, so this can't be a nested link: it opens the job
+  // and jumps straight to the Requirements list (the green/red skills).
+  const openRequirements = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    navigate(`/jobs/${job.id}#requirements`);
+  };
+
   return (
     <Link
       to={`/jobs/${job.id}`}
@@ -37,9 +47,22 @@ export default function JobCard({ job }) {
       </ul>
 
       {job.compatibility != null && (
-        <div className="flex items-center md:justify-end gap-12 text-2xl font-bold">
-          <span>Compatibility:</span>
-          <span className={compatibilityColor(job.compatibility)}>{job.compatibility}%</span>
+        <div className="flex flex-col md:items-end gap-1">
+          <div className="flex items-center gap-12 text-2xl font-bold">
+            <span>Compatibility:</span>
+            <span className={compatibilityColor(job.compatibility)}>{job.compatibility}%</span>
+          </div>
+          {skillsText && (
+            <span
+              role="link"
+              tabIndex={0}
+              onClick={openRequirements}
+              onKeyDown={(e) => e.key === "Enter" && openRequirements(e)}
+              className="text-xl text-[#8a8a8a] cursor-pointer hover:underline underline-offset-4 focus-visible:underline"
+            >
+              {skillsText}
+            </span>
+          )}
         </div>
       )}
     </Link>

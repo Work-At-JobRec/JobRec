@@ -59,6 +59,14 @@ export async function reportJob(id, { reason, details }, accessToken) {
   if (!res.ok) throw new Error(`Failed to report job (${res.status})`);
 }
 
+// "3 out of 8 skills match", from the job's requirements; null when the job lists no skills.
+export function skillsMatchedText(job) {
+  const requirements = job.requirements ?? [];
+  if (requirements.length === 0) return null;
+  const met = requirements.filter((req) => req.met).length;
+  return `${met} out of ${requirements.length} skills match`;
+}
+
 export function compatibilityColor(score) {
   if (score >= 90) return "text-[#5E9A4E]";
   if (score >= 70) return "text-[#9C9A2E]";
