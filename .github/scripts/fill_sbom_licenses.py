@@ -1,4 +1,4 @@
-"""Fill licenses Syft could not read for Python packages in docs/SBOM.json.
+"""Fill licenses Syft could not read for Python packages in doc/SBOM.json.
 
 Syft reads the License-Expression and License fields of a package's METADATA.
 A few packages (for example jinja2) declare their license only through a
@@ -11,7 +11,7 @@ import os
 import re
 import sys
 
-sbom_path = sys.argv[1] if len(sys.argv) > 1 else "docs/SBOM.json"
+sbom_path = sys.argv[1] if len(sys.argv) > 1 else "doc/SBOM.json"
 site_packages = sys.argv[2] if len(sys.argv) > 2 else "app/.venv/lib/python*/site-packages"
 
 

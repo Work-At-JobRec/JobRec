@@ -666,3 +666,33 @@ def test_upload_leaves_no_file_behind_once_the_parse_thread_has_run(tmp_path):
         target(*args)
 
     assert list(tmp_path.iterdir()) == []
+
+
+# #224: without a session secret key, flash() raised and the user got a 500.
+@ignore_auth
+def test_upload_without_a_resume_part_is_a_400(tmp_path):
+    app.config["TESTING"] = True
+    app.config["UPLOAD_FOLDER"] = str(tmp_path)
+    client = app.test_client()
+
+    response = client.post("/upload", data={}, content_type="multipart/form-data", headers=fake_headers)
+
+    assert response.status_code == 400
+    assert response.get_json() == {"error": "No resume file was uploaded"}
+
+
+@ignore_auth
+def test_upload_with_an_empty_filename_is_a_400(tmp_path):
+    app.config["TESTING"] = True
+    app.config["UPLOAD_FOLDER"] = str(tmp_path)
+    client = app.test_client()
+
+    response = client.post(
+        "/upload",
+        data={"resume": (io.BytesIO(b""), "")},
+        content_type="multipart/form-data",
+        headers=fake_headers,
+    )
+
+    assert response.status_code == 400
+    assert list(tmp_path.iterdir()) == []
