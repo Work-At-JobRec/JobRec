@@ -66,8 +66,10 @@ jobs:
                 cp -f .env ../app/
                 cd ../app/
                 # add uWSGI here so windows compatibility is preserved in dev environments
-                poetry add uwsgi
-                poetry install --without dev
+                # --lock only updates the lock file; sync then installs the runtime packages
+                # and removes everything else, including dev packages from earlier deploys
+                poetry add uwsgi --lock
+                poetry sync --without dev
                 sudo cp -f deploy/jobrec.service /etc/systemd/system/jobrec.service
                 sudo cp -f deploy/*.service /etc/systemd/system
                 sudo cp -f deploy/*.timer /etc/systemd/system/
