@@ -320,6 +320,8 @@ def detect_document_skills(
     empty catalog skips the constrained request and requires one.
     """
     if not document_text.strip():
+        if document_type == "job listing":
+            raise ValueError("Job listing description is empty")
         return [], []
     if candidate_cap < 1:
         raise ValueError("candidate_cap must be at least 1")
