@@ -29,7 +29,7 @@ Both are in SSR and turbo-stream code paths that JobRec's `BrowserRouter` doesn'
 
 ## Remaining High and Critical findings
 
-**None expected after #225 and #226 merge.** Grype 0.122.0, run on the SBOMs CI generated for both PR branches (#225's Python packages plus #226's npm packages, 230 components), reports **no vulnerabilities**. The [CI report](vulnerability-report.txt) on `main` is the authoritative list for the current build. If a new High or Critical finding appears there, it gets an issue and a row here, like react-router above.
+**None expected after #225 and #226 merge.** Grype 0.122.0, run on the SBOMs CI generated for both PR branches (#225's Python packages plus #226's npm packages), reports **no vulnerabilities**. uWSGI 2.0.31, which the deploy adds on the server and the SBOM now includes, has no findings either. The [CI report](vulnerability-report.txt) on `main` is the authoritative list for the current build. If a new High or Critical finding appears there, it gets an issue and a row here, like react-router above.
 
 **Outside the SBOM's scope:** the SBOM catalogues installed Python and npm packages, not native libraries bundled inside them.
 - **What a binary-level scan finds:** the libpq client library inside `psycopg-binary` reports as PostgreSQL 18.4. That matches 56 High and 20 Medium PostgreSQL CVEs, fixed in 18.5/18.7, most of them in server code that libpq doesn't contain. Even the latest `psycopg-binary` (3.3.9) bundles 18.4.
