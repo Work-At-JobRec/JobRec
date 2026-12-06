@@ -47,7 +47,7 @@ jobs:
       run: node --test frontend/src/utils/filterJobs.test.js frontend/src/utils/location.test.js
     # The production build runs on the server's Node version (nodejs 18 from dnf, see deploy-to-aws.yml)
     - name: Set up Node 18
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: "18"
     - name: Build the frontend
