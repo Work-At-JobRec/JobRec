@@ -679,6 +679,7 @@ def test_upload_without_a_resume_part_is_a_400(tmp_path):
 
     assert response.status_code == 400
     assert response.get_json() == {"error": "No resume file was uploaded"}
+    assert list(tmp_path.iterdir()) == []
 
 
 @ignore_auth
@@ -695,4 +696,5 @@ def test_upload_with_an_empty_filename_is_a_400(tmp_path):
     )
 
     assert response.status_code == 400
+    assert response.get_json() == {"error": "No resume file was uploaded"}
     assert list(tmp_path.iterdir()) == []

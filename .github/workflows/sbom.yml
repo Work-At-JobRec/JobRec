@@ -1,7 +1,8 @@
 # Generates doc/SBOM.json, a CycloneDX software bill of materials, with Syft,
 # and scans it with Grype into doc/vulnerability-report.txt.
 # The SBOM lists the packages installed for the production build (backend Poetry
-# environment, main group only, and frontend node_modules) with their
+# environment: main group plus uWSGI, as deploy-to-aws.yml installs it; and frontend
+# node_modules) with their
 # versions and licenses; see .syft.yaml. The scan only reports: findings are
 # reviewed in doc/sbom-status.md and never fail the build.
 # On main both files are committed back whenever a component or a finding changes.
@@ -39,7 +40,11 @@ jobs:
         python -m pip install --upgrade pip poetry
         cd app
         poetry config virtualenvs.in-project true
+        # deploy-to-aws.yml adds uWSGI on the server, so add it here too
+        poetry add uwsgi --lock
         poetry install --no-root --no-interaction --only main
+        # keep the checkout clean for the commit step
+        git checkout -- pyproject.toml poetry.lock
 
     - name: Set up Node 20
       uses: actions/setup-node@v4
@@ -121,7 +126,15 @@ jobs:
         git commit -m "Update doc/SBOM.json and doc/vulnerability-report.txt [skip ci]"
         # A run cancelled by a newer push may already have pushed its own SBOM commit (#219).
         # This run is for the newer commit, so on a conflict keep this run's files.
+        # If main has moved on to different dependencies, this SBOM is out of date: skip the
+        # push and leave it to the run for that newer commit.
+        deps="app/pyproject.toml app/poetry.lock frontend/package.json frontend/package-lock.json"
         for attempt in 1 2 3; do
+          git fetch -q origin main
+          if ! git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- $deps; then
+            echo "Dependencies changed on main since $GITHUB_SHA; the newer run updates the SBOM"
+            exit 0
+          fi
           if git pull --rebase -X theirs origin main && git push origin HEAD:main; then
             exit 0
           fi
