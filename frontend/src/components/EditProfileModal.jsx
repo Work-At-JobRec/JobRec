@@ -1,22 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { STATE_SELECT_STYLE, US_STATES, joinLocation, splitLocation } from "../utils/location.js";
 
 const ACCENT = "#E75A8F";
-
-const US_STATES = [
-  ["AL", "Alabama"], ["AK", "Alaska"], ["AZ", "Arizona"], ["AR", "Arkansas"],
-  ["CA", "California"], ["CO", "Colorado"], ["CT", "Connecticut"], ["DE", "Delaware"],
-  ["DC", "District of Columbia"], ["FL", "Florida"], ["GA", "Georgia"], ["HI", "Hawaii"],
-  ["ID", "Idaho"], ["IL", "Illinois"], ["IN", "Indiana"], ["IA", "Iowa"],
-  ["KS", "Kansas"], ["KY", "Kentucky"], ["LA", "Louisiana"], ["ME", "Maine"],
-  ["MD", "Maryland"], ["MA", "Massachusetts"], ["MI", "Michigan"], ["MN", "Minnesota"],
-  ["MS", "Mississippi"], ["MO", "Missouri"], ["MT", "Montana"], ["NE", "Nebraska"],
-  ["NV", "Nevada"], ["NH", "New Hampshire"], ["NJ", "New Jersey"], ["NM", "New Mexico"],
-  ["NY", "New York"], ["NC", "North Carolina"], ["ND", "North Dakota"], ["OH", "Ohio"],
-  ["OK", "Oklahoma"], ["OR", "Oregon"], ["PA", "Pennsylvania"], ["RI", "Rhode Island"],
-  ["SC", "South Carolina"], ["SD", "South Dakota"], ["TN", "Tennessee"], ["TX", "Texas"],
-  ["UT", "Utah"], ["VT", "Vermont"], ["VA", "Virginia"], ["WA", "Washington"],
-  ["WV", "West Virginia"], ["WI", "Wisconsin"], ["WY", "Wyoming"],
-];
 
 const PROFICIENCY = [
   [1, "1 – Basic"],
@@ -24,25 +9,6 @@ const PROFICIENCY = [
   [3, "3 – Advanced"],
   [4, "4 – Expert"],
 ];
-
-// "West Lafayette, IN" or "West Lafayette, Indiana" -> { city, state: "IN" }.
-// Anything else stays whole in the city box so nothing the parser found is lost.
-function splitLocation(location) {
-  const text = (location ?? "").trim();
-  const comma = text.lastIndexOf(",");
-  if (comma !== -1) {
-    const tail = text.slice(comma + 1).trim().toLowerCase();
-    const match = US_STATES.find(
-      ([abbr, name]) => abbr.toLowerCase() === tail || name.toLowerCase() === tail
-    );
-    if (match) return { city: text.slice(0, comma).trim(), state: match[0] };
-  }
-  return { city: text, state: "" };
-}
-
-function joinLocation(city, state) {
-  return [city.trim(), state].filter(Boolean).join(", ");
-}
 
 const inputClass =
   "w-full min-w-0 rounded-full border-[1.5px] border-black bg-white px-3 py-1 text-base outline-none focus:border-[#E75A8F]";
@@ -309,22 +275,33 @@ export default function EditProfileModal({ profile, initialSection, onSave, onCl
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-4">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-4"
+      // Clicking the grey backdrop closes the popup. Only when the press starts on the backdrop itself,
+      // so dragging to select text inside the popup and releasing outside doesn't close it.
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Edit profile"
         className="zoom-in relative flex w-full max-w-[520px] max-h-[70vh] flex-col rounded-2xl border-[1.5px] border-black bg-[#fcfcfc]"
       >
-        <div className="flex items-center justify-between px-6 pt-5 pb-3">
-          <h2 className="m-0 text-2xl font-bold">Edit Profile</h2>
+        {/* Empty left column the same width as the close button keeps the title centered on the popup */}
+        <div className="grid grid-cols-[28px_1fr_28px] items-center px-6 pt-5 pb-3">
+          <span aria-hidden="true" />
+          <h2 className="m-0 text-center text-[32px] font-bold">Edit Profile</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="w-7 h-7 inline-flex items-center justify-center rounded-full text-xl leading-none text-black hover:text-[#ff2d8d] transition-colors cursor-pointer"
+            className="w-7 h-7 inline-flex items-center justify-center rounded-full text-black hover:text-[#ff2d8d] transition-colors cursor-pointer"
           >
-            ×
+            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
           </button>
         </div>
 
@@ -346,7 +323,8 @@ export default function EditProfileModal({ profile, initialSection, onSave, onCl
                   value={form.state}
                   onChange={(e) => update("state")(e.target.value)}
                   aria-label="State"
-                  className={`${inputClass} w-[84px] cursor-pointer`}
+                  className={`${inputClass} w-[84px] appearance-none cursor-pointer pr-7`}
+                  style={STATE_SELECT_STYLE}
                 >
                   <option value="">State</option>
                   {US_STATES.map(([abbr, stateName]) => (
@@ -398,7 +376,7 @@ export default function EditProfileModal({ profile, initialSection, onSave, onCl
           </Section>
         </div>
 
-        <div className="flex flex-col items-center gap-2 border-t border-[#e2e2e2] px-6 py-4">
+        <div className="flex flex-col items-center gap-2 px-6 py-4">
           {error && <p role="alert" className="m-0 text-sm text-red-600">{error}</p>}
           <button
             type="button"

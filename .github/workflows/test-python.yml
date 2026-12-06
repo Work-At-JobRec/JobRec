@@ -44,4 +44,4 @@ jobs:
         cd app
         poetry run pytest test/
     - name: Run frontend unit tests
-      run: node --test frontend/src/utils/filterJobs.test.js
+      run: node --test frontend/src/utils/filterJobs.test.js frontend/src/utils/location.test.js

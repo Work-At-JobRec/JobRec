@@ -1,33 +1,12 @@
 import { useEffect, useState, useCallback } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import Navbar from "../components/Navbar.jsx";
 import LocationBar from "../components/LocationBar.jsx";
 import BookmarkButton from "../components/BookmarkButton.jsx";
 import { ClockIcon, DollarIcon, FlagIcon, PinIcon, PushpinIcon } from "../components/Icons.jsx";
-import { compatibilityColor, fetchJob, reportJob } from "../api/jobs.js";
+import { compatibilityColor, fetchJob, reportJob, skillsMatchedText } from "../api/jobs.js";
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser.ts";
 import ReportListingModal from "../components/ReportListingModal.jsx";
-
-// Remembers which jobs this browser has reported so the button stays "Report Listed".
-// Once the backend stores reports, the job API could return a `reported` flag instead.
-const REPORTED_KEY = "reportedJobs";
-
-function loadReported() {
-  try {
-    return JSON.parse(localStorage.getItem(REPORTED_KEY)) || [];
-  } catch {
-    return [];
-  }
-}
-
-function saveReported(id) {
-  try {
-    const ids = loadReported();
-    if (!ids.includes(id)) localStorage.setItem(REPORTED_KEY, JSON.stringify([...ids, id]));
-  } catch {
-    // Storage unavailable; the button still updates for this visit.
-  }
-}
 
 function Requirement({ text, skill, met }) {
   return (
@@ -82,14 +61,25 @@ export default function JobDetail() {
   const [job, setJob] = useState(undefined);
   const [error, setError] = useState(null);
   const [reporting, setReporting] = useState(false);
-  const [reported, setReported] = useState(() => loadReported().includes(id));
+  // Whether this user already reported the job; the job API says so in `reported`
+  const [reported, setReported] = useState(false);
   const { getAccessTokenSilently, isAuthenticated, isLoading } = useAuthenticatedUser();
+  const { hash } = useLocation();
 
+  // Opened from "x out of y skills match" on a job card: scroll to the Requirements list once the job has loaded.
+  useEffect(() => {
+    if (job && hash === "#requirements") {
+      document.getElementById("requirements")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [job, hash]);
 
   const fetchJob_wrapper = useCallback(async () => {
     const accessToken = await getAccessTokenSilently();
     fetchJob(id, accessToken)
-      .then(setJob)
+      .then((loaded) => {
+        setJob(loaded);
+        setReported(Boolean(loaded?.reported));
+      })
       .catch((err) => {
         console.error(err);
         setError("Couldn't load this job. Is the backend running?");
@@ -99,7 +89,7 @@ export default function JobDetail() {
   useEffect(() => {
     setJob(undefined);
     setError(null);
-    setReported(loadReported().includes(id));
+    setReported(false);
     if (isLoading) return;
     if (!isAuthenticated) {
       setError("Sign in to view this job.");
@@ -133,10 +123,20 @@ export default function JobDetail() {
               <h2 className="m-0 text-[40px] font-bold">{job.title}</h2>
               <span className="text-[30px]">{job.company}</span>
               {job.compatibility != null && (
-                <span className="ml-auto text-[30px] font-bold">
-                  Compatibility:{" "}
-                  <span className={`font-normal ${compatibilityColor(job.compatibility)}`}>{job.compatibility}%</span>
-                </span>
+                <div className="ml-auto flex flex-col items-end">
+                  <span className="text-[30px] font-bold">
+                    Compatibility:{" "}
+                    <span className={`font-normal ${compatibilityColor(job.compatibility)}`}>{job.compatibility}%</span>
+                  </span>
+                  {skillsMatchedText(job) && (
+                    <a
+                      href="#requirements"
+                      className="text-xl text-[#8a8a8a] no-underline hover:underline underline-offset-4"
+                    >
+                      {skillsMatchedText(job)}
+                    </a>
+                  )}
+                </div>
               )}
             </header>
 
@@ -189,7 +189,7 @@ export default function JobDetail() {
 
               {job.requirements.length > 0 && (
                 <>
-                  <h4 className="m-0 mt-8 text-2xl font-bold">Requirements:</h4>
+                  <h4 id="requirements" className="m-0 mt-8 text-2xl font-bold scroll-mt-6">Requirements:</h4>
                   <ul className="mt-2 pl-8 list-disc">
                     {job.requirements.map((req) => (
                       <Requirement key={req.skill} {...req} />
@@ -216,8 +216,8 @@ export default function JobDetail() {
       {reporting && (
         <ReportListingModal
           onSubmit={async (report) => {
+            // Saved on the backend: the job is also hidden from this user's Jobs list from now on
             await reportJob(id, report, await getAccessTokenSilently());
-            saveReported(id);
             setReported(true);
           }}
           onClose={() => setReporting(false)}

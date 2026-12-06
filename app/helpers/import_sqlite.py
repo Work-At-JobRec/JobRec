@@ -1,4 +1,5 @@
 """
+<<<<<<< HEAD
 Import a local SQLite database into PostgreSQL, including its explicit primary keys.
 """
 
