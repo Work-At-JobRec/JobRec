@@ -10,9 +10,6 @@ from sqlalchemy.dialects.postgresql import REGCLASS
 from sqlalchemy.engine import Connection
 
 from jobrec.db import Base, make_engine
-import jobrec.job_store as _job_store
-import jobrec.skill_detection as _skill_detection
-import jobrec.openaiapi as _openaiapi
 
 
 def sync_postgres_sequences(connection: Connection) -> None:
