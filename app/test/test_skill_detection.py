@@ -4,6 +4,8 @@ from types import SimpleNamespace
 
 import pytest
 from pydantic import ValidationError
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 SRC_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src"))
 sys.path.insert(0, SRC_DIR)
@@ -11,7 +13,9 @@ sys.path.insert(0, SRC_DIR)
 import jobrec.skill_detection  # noqa: E402
 import jobrec.openaiapi  # noqa: E402
 from jobrec.skill_detection import (  # noqa: E402
+    CanonicalSkillTable,
     DiscoveredSkill,
+    SkillConnectionTable,
     SkillConnection,
     SkillRanking,
     UnconstrainedSkillResult,
@@ -325,3 +329,52 @@ def test_persist_discovered_skills_stores_only_valid_names(engine):
     )
 
     assert get_skill_catalog(engine) == ["Terraform"]
+
+
+def test_persist_discovered_skills_upserts_connection_after_stale_read(
+    engine, monkeypatch
+):
+    with Session(engine) as session:
+        first = CanonicalSkillTable(
+            normalized_name="existing a", skill_name="Existing A"
+        )
+        second = CanonicalSkillTable(
+            normalized_name="existing b", skill_name="Existing B"
+        )
+        session.add_all([first, second])
+        session.flush()
+        session.add(
+            SkillConnectionTable(
+                skill_a_id=first.id, skill_b_id=second.id, distance=0.3
+            )
+        )
+        session.commit()
+
+    original_scalars = Session.scalars
+
+    def stale_connection_read(session, statement, *args, **kwargs):
+        if statement.column_descriptions[0].get("entity") is SkillConnectionTable:
+            return iter(())
+        return original_scalars(session, statement, *args, **kwargs)
+
+    monkeypatch.setattr(Session, "scalars", stale_connection_read)
+    persist_discovered_skills(
+        engine,
+        [
+            DiscoveredSkill(
+                skill_name="Existing A",
+                proficiency_level=2,
+                related_skills=[
+                    SkillConnection(skill_name="Existing B", distance=0.2)
+                ],
+            )
+        ],
+    )
+
+    with Session(engine) as session:
+        connections = list(
+            session.execute(select(SkillConnectionTable)).scalars()
+        )
+
+    assert len(connections) == 1
+    assert connections[0].distance == 0.2

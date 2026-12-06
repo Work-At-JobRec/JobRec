@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:32753dcb-1ca7-41be-8389-ce7cda683a28",
+  "serialNumber": "urn:uuid:c02456bc-b26c-47e1-bb70-ff36e3eef5f7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-21T23:12:00Z",
+    "timestamp": "2026-12-06T21:52:52Z",
     "tools": {
       "components": [
         {
@@ -1844,10 +1844,10 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/%40esbuild/linux-x64@0.21.5?package-id=e84086195f727651",
+      "bom-ref": "pkg:npm/%40esbuild/linux-x64@0.25.12?package-id=671ec6abfd3b675a",
       "type": "library",
       "name": "@esbuild/linux-x64",
-      "version": "0.21.5",
+      "version": "0.25.12",
       "description": "The Linux 64-bit binary for esbuild, a JavaScript bundler.",
       "licenses": [
         {
@@ -1856,8 +1856,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:\\@esbuild\\/linux-x64:\\@esbuild\\/linux-x64:0.21.5:*:*:*:*:*:*:*",
-      "purl": "pkg:npm/%40esbuild/linux-x64@0.21.5",
+      "cpe": "cpe:2.3:a:\\@esbuild\\/linux-x64:\\@esbuild\\/linux-x64:0.25.12:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40esbuild/linux-x64@0.25.12",
       "externalReferences": [
         {
           "url": "git+https://github.com/evanw/esbuild.git",
@@ -1883,23 +1883,23 @@
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:\\@esbuild\\/linux-x64:\\@esbuild\\/linux_x64:0.21.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:\\@esbuild\\/linux-x64:\\@esbuild\\/linux_x64:0.25.12:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:\\@esbuild\\/linux_x64:\\@esbuild\\/linux-x64:0.21.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:\\@esbuild\\/linux_x64:\\@esbuild\\/linux-x64:0.25.12:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:\\@esbuild\\/linux_x64:\\@esbuild\\/linux_x64:0.21.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:\\@esbuild\\/linux_x64:\\@esbuild\\/linux_x64:0.25.12:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:\\@esbuild\\/linux:\\@esbuild\\/linux-x64:0.21.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:\\@esbuild\\/linux:\\@esbuild\\/linux-x64:0.25.12:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:\\@esbuild\\/linux:\\@esbuild\\/linux_x64:0.21.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:\\@esbuild\\/linux:\\@esbuild\\/linux_x64:0.25.12:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -4347,11 +4347,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/authlib@1.8.0?package-id=096170307fb94b46",
+      "bom-ref": "pkg:pypi/authlib@1.9.11?package-id=09277ccfafe7da65",
       "type": "library",
       "author": "Hsiaoming Yang <me@lepture.com>",
       "name": "authlib",
-      "version": "1.8.0",
+      "version": "1.9.11",
       "licenses": [
         {
           "license": {
@@ -4359,8 +4359,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:hsiaoming_yang_\\<me_project:python-authlib:1.8.0:*:*:*:*:*:*:*",
-      "purl": "pkg:pypi/authlib@1.8.0",
+      "cpe": "cpe:2.3:a:hsiaoming_yang_\\<me_project:python-authlib:1.9.11:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/authlib@1.9.11",
       "properties": [
         {
           "name": "syft:package:foundBy",
@@ -4380,107 +4380,107 @@
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming_yang_\\<me_project:python_authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming_yang_\\<me_project:python_authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming_yang_\\<meproject:python-authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming_yang_\\<meproject:python-authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming_yang_\\<meproject:python_authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming_yang_\\<meproject:python_authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming_yang_\\<me_project:authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming_yang_\\<me_project:authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming-yang-\\<me:python-authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming-yang-\\<me:python-authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming-yang-\\<me:python_authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming-yang-\\<me:python_authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming_yang_\\<me:python-authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming_yang_\\<me:python-authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming_yang_\\<me:python_authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming_yang_\\<me:python_authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming_yang_\\<meproject:authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming_yang_\\<meproject:authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python-authlib:python-authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python-authlib:python-authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python-authlib:python_authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python-authlib:python_authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python_authlib:python-authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python_authlib:python-authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python_authlib:python_authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python_authlib:python_authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming-yang-\\<me:authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming-yang-\\<me:authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming_yang_\\<me:authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming_yang_\\<me:authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:authlib:python-authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:authlib:python-authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:authlib:python_authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:authlib:python_authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python-authlib:authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python-authlib:authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python_authlib:authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python_authlib:authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python:python-authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python:python-authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python:python_authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python:python_authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:authlib:authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:authlib:authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python:authlib:1.8.0:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python:authlib:1.9.11:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
-          "value": "/app/.venv/lib/python3.11/site-packages/authlib-1.8.0.dist-info/METADATA"
+          "value": "/app/.venv/lib/python3.11/site-packages/authlib-1.9.11.dist-info/METADATA"
         },
         {
           "name": "syft:location:1:path",
-          "value": "/app/.venv/lib/python3.11/site-packages/authlib-1.8.0.dist-info/RECORD"
+          "value": "/app/.venv/lib/python3.11/site-packages/authlib-1.9.11.dist-info/RECORD"
         },
         {
           "name": "syft:location:2:path",
-          "value": "/app/.venv/lib/python3.11/site-packages/authlib-1.8.0.dist-info/top_level.txt"
+          "value": "/app/.venv/lib/python3.11/site-packages/authlib-1.9.11.dist-info/top_level.txt"
         }
       ]
     },
@@ -5808,11 +5808,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/certifi@2026.7.22?package-id=e1da4782735b3ae6",
+      "bom-ref": "pkg:pypi/certifi@2026.11.20?package-id=a34fde46b333d220",
       "type": "library",
       "author": "Kenneth Reitz <me@kennethreitz.com>",
       "name": "certifi",
-      "version": "2026.7.22",
+      "version": "2026.11.20",
       "licenses": [
         {
           "license": {
@@ -5820,8 +5820,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:certifi:certifi:2026.7.22:*:*:*:*:python:*:*",
-      "purl": "pkg:pypi/certifi@2026.7.22",
+      "cpe": "cpe:2.3:a:certifi:certifi:2026.11.20:*:*:*:*:python:*:*",
+      "purl": "pkg:pypi/certifi@2026.11.20",
       "properties": [
         {
           "name": "syft:package:foundBy",
@@ -5841,15 +5841,15 @@
         },
         {
           "name": "syft:location:0:path",
-          "value": "/app/.venv/lib/python3.11/site-packages/certifi-2026.7.22.dist-info/METADATA"
+          "value": "/app/.venv/lib/python3.11/site-packages/certifi-2026.11.20.dist-info/METADATA"
         },
         {
           "name": "syft:location:1:path",
-          "value": "/app/.venv/lib/python3.11/site-packages/certifi-2026.7.22.dist-info/RECORD"
+          "value": "/app/.venv/lib/python3.11/site-packages/certifi-2026.11.20.dist-info/RECORD"
         },
         {
           "name": "syft:location:2:path",
-          "value": "/app/.venv/lib/python3.11/site-packages/certifi-2026.7.22.dist-info/top_level.txt"
+          "value": "/app/.venv/lib/python3.11/site-packages/certifi-2026.11.20.dist-info/top_level.txt"
         }
       ]
     },
@@ -6741,59 +6741,6 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/cssesc@3.0.0?package-id=e25fc7552ce596e7",
-      "type": "library",
-      "author": "Mathias Bynens (https://mathiasbynens.be/)",
-      "name": "cssesc",
-      "version": "3.0.0",
-      "description": "A JavaScript library for escaping CSS strings and identifiers while generating the shortest possible ASCII-only output.",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "cpe": "cpe:2.3:a:mathiasbynens:cssesc:3.0.0:*:*:*:*:*:*:*",
-      "purl": "pkg:npm/cssesc@3.0.0",
-      "externalReferences": [
-        {
-          "url": "https://github.com/mathiasbynens/cssesc.git",
-          "type": "distribution"
-        },
-        {
-          "url": "https://mths.be/cssesc",
-          "type": "website"
-        }
-      ],
-      "properties": [
-        {
-          "name": "syft:package:foundBy",
-          "value": "javascript-package-cataloger"
-        },
-        {
-          "name": "syft:package:language",
-          "value": "javascript"
-        },
-        {
-          "name": "syft:package:type",
-          "value": "npm"
-        },
-        {
-          "name": "syft:package:metadataType",
-          "value": "javascript-npm-package"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:cssesc:cssesc:3.0.0:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:location:0:path",
-          "value": "/frontend/node_modules/cssesc/package.json"
-        }
-      ]
-    },
-    {
       "bom-ref": "pkg:npm/debug@4.4.3?package-id=f8e8e0b7745722c1",
       "type": "library",
       "author": "Josh Junon (https://github.com/qix-), TJ Holowaychuk <tj@vision-media.ca>, Nathan Rajlich <nathan@tootallnate.net> (http://n8.io), Andrew Rhyne <rhyneandrew@gmail.com>",
@@ -7615,10 +7562,10 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/esbuild@0.21.5?package-id=d4588c0ed9a1d11c",
+      "bom-ref": "pkg:npm/esbuild@0.25.12?package-id=6913cce3529302ec",
       "type": "library",
       "name": "esbuild",
-      "version": "0.21.5",
+      "version": "0.25.12",
       "description": "An extremely fast JavaScript and CSS bundler and minifier.",
       "licenses": [
         {
@@ -7627,8 +7574,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:esbuild:esbuild:0.21.5:*:*:*:*:*:*:*",
-      "purl": "pkg:npm/esbuild@0.21.5",
+      "cpe": "cpe:2.3:a:esbuild:esbuild:0.25.12:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/esbuild@0.25.12",
       "externalReferences": [
         {
           "url": "git+https://github.com/evanw/esbuild.git",
@@ -8013,10 +7960,12 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/filelock@4.0.12?package-id=4f111ae77959bcb1",
+      "bom-ref": "pkg:npm/fdir@6.5.0?package-id=17775a04816a47b7",
       "type": "library",
-      "name": "filelock",
-      "version": "4.0.12",
+      "author": "thecodrr <thecodrr@protonmail.com>",
+      "name": "fdir",
+      "version": "6.5.0",
+      "description": "The fastest directory crawler & globbing alternative to glob, fast-glob, & tiny-glob. Crawls 1m files in < 1s",
       "licenses": [
         {
           "license": {
@@ -8024,8 +7973,59 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:python-filelock:python-filelock:4.0.12:*:*:*:*:*:*:*",
-      "purl": "pkg:pypi/filelock@4.0.12",
+      "cpe": "cpe:2.3:a:thecodrr:fdir:6.5.0:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/fdir@6.5.0",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/thecodrr/fdir.git",
+          "type": "distribution"
+        },
+        {
+          "url": "https://github.com/thecodrr/fdir#readme",
+          "type": "website"
+        }
+      ],
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-package-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:fdir:fdir:6.5.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/frontend/node_modules/vite/node_modules/fdir/package.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/filelock@4.3.3?package-id=546ebebb0370f6dc",
+      "type": "library",
+      "name": "filelock",
+      "version": "4.3.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:python-filelock:python-filelock:4.3.3:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/filelock@4.3.3",
       "properties": [
         {
           "name": "syft:package:foundBy",
@@ -8045,55 +8045,55 @@
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python-filelock:python_filelock:4.0.12:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python-filelock:python_filelock:4.3.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python_filelock:python-filelock:4.0.12:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python_filelock:python-filelock:4.3.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python_filelock:python_filelock:4.0.12:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python_filelock:python_filelock:4.3.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:filelock:python-filelock:4.0.12:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:filelock:python-filelock:4.3.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:filelock:python_filelock:4.0.12:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:filelock:python_filelock:4.3.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python-filelock:filelock:4.0.12:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python-filelock:filelock:4.3.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python_filelock:filelock:4.0.12:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python_filelock:filelock:4.3.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python:python-filelock:4.0.12:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python:python-filelock:4.3.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python:python_filelock:4.0.12:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python:python_filelock:4.3.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:filelock:filelock:4.0.12:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:filelock:filelock:4.3.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python:filelock:4.0.12:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python:filelock:4.3.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
-          "value": "/app/.venv/lib/python3.11/site-packages/filelock-4.0.12.dist-info/METADATA"
+          "value": "/app/.venv/lib/python3.11/site-packages/filelock-4.3.3.dist-info/METADATA"
         },
         {
           "name": "syft:location:1:path",
-          "value": "/app/.venv/lib/python3.11/site-packages/filelock-4.0.12.dist-info/RECORD"
+          "value": "/app/.venv/lib/python3.11/site-packages/filelock-4.3.3.dist-info/RECORD"
         }
       ]
     },
@@ -11519,11 +11519,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/joserfc@1.7.5?package-id=d37ded0a466140e0",
+      "bom-ref": "pkg:pypi/joserfc@1.8.0?package-id=df303ec4fb02244f",
       "type": "library",
       "author": "Hsiaoming Yang <me@lepture.com>",
       "name": "joserfc",
-      "version": "1.7.5",
+      "version": "1.8.0",
       "licenses": [
         {
           "license": {
@@ -11531,8 +11531,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:hsiaoming_yang_\\<me_project:python-joserfc:1.7.5:*:*:*:*:*:*:*",
-      "purl": "pkg:pypi/joserfc@1.7.5",
+      "cpe": "cpe:2.3:a:hsiaoming_yang_\\<me_project:python-joserfc:1.8.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/joserfc@1.8.0",
       "properties": [
         {
           "name": "syft:package:foundBy",
@@ -11552,107 +11552,107 @@
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming_yang_\\<me_project:python_joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming_yang_\\<me_project:python_joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming_yang_\\<meproject:python-joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming_yang_\\<meproject:python-joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming_yang_\\<meproject:python_joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming_yang_\\<meproject:python_joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming_yang_\\<me_project:joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming_yang_\\<me_project:joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming-yang-\\<me:python-joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming-yang-\\<me:python-joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming-yang-\\<me:python_joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming-yang-\\<me:python_joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming_yang_\\<me:python-joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming_yang_\\<me:python-joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming_yang_\\<me:python_joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming_yang_\\<me:python_joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming_yang_\\<meproject:joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming_yang_\\<meproject:joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python-joserfc:python-joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python-joserfc:python-joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python-joserfc:python_joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python-joserfc:python_joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python_joserfc:python-joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python_joserfc:python-joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python_joserfc:python_joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python_joserfc:python_joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming-yang-\\<me:joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming-yang-\\<me:joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:hsiaoming_yang_\\<me:joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:hsiaoming_yang_\\<me:joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:joserfc:python-joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:joserfc:python-joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:joserfc:python_joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:joserfc:python_joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python-joserfc:joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python-joserfc:joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python_joserfc:joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python_joserfc:joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python:python-joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python:python-joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python:python_joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python:python_joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:joserfc:joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:joserfc:joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python:joserfc:1.7.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python:joserfc:1.8.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
-          "value": "/app/.venv/lib/python3.11/site-packages/joserfc-1.7.5.dist-info/METADATA"
+          "value": "/app/.venv/lib/python3.11/site-packages/joserfc-1.8.0.dist-info/METADATA"
         },
         {
           "name": "syft:location:1:path",
-          "value": "/app/.venv/lib/python3.11/site-packages/joserfc-1.7.5.dist-info/RECORD"
+          "value": "/app/.venv/lib/python3.11/site-packages/joserfc-1.8.0.dist-info/RECORD"
         },
         {
           "name": "syft:location:2:path",
-          "value": "/app/.venv/lib/python3.11/site-packages/joserfc-1.7.5.dist-info/top_level.txt"
+          "value": "/app/.venv/lib/python3.11/site-packages/joserfc-1.8.0.dist-info/top_level.txt"
         }
       ]
     },
@@ -13964,6 +13964,51 @@
       ]
     },
     {
+      "bom-ref": "pkg:npm/picomatch@4.0.7?package-id=3f3ee65e1a09e36e",
+      "type": "library",
+      "author": "Jon Schlinkert (https://github.com/jonschlinkert)",
+      "name": "picomatch",
+      "version": "4.0.7",
+      "description": "Blazing fast and accurate glob matcher written in JavaScript, with no dependencies and full support for standard and extended Bash glob features, including braces, extglobs, POSIX brackets, and regular expressions.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:jonschlinkert:picomatch:4.0.7:*:*:*:*:node.js:*:*",
+      "purl": "pkg:npm/picomatch@4.0.7",
+      "externalReferences": [
+        {
+          "url": "https://github.com/micromatch/picomatch",
+          "type": "website"
+        }
+      ],
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-package-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/frontend/node_modules/vite/node_modules/picomatch/package.json"
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:pypi/pip@26.3?package-id=a0c5c41a3a62a512",
       "type": "library",
       "author": "The pip developers <distutils-sig@python.org>",
@@ -15107,11 +15152,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/postcss-selector-parser@6.1.4?package-id=8b485ad038a14c8a",
+      "bom-ref": "pkg:npm/postcss-selector-parser@6.1.6?package-id=152057c866518f42",
       "type": "library",
       "author": "Ben Briggs <beneb.info@gmail.com> (http://beneb.info), Chris Eppstein <chris@eppsteins.net> (http://twitter.com/chriseppstein)",
       "name": "postcss-selector-parser",
-      "version": "6.1.4",
+      "version": "6.1.6",
       "description": "Selector parser with built in methods for working with selector strings.",
       "licenses": [
         {
@@ -15120,8 +15165,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:postcss-selector-parser:postcss-selector-parser:6.1.4:*:*:*:*:*:*:*",
-      "purl": "pkg:npm/postcss-selector-parser@6.1.4",
+      "cpe": "cpe:2.3:a:postcss-selector-parser:postcss-selector-parser:6.1.6:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/postcss-selector-parser@6.1.6",
       "externalReferences": [
         {
           "url": "https://github.com/postcss/postcss-selector-parser.git",
@@ -15151,39 +15196,39 @@
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:postcss-selector-parser:postcss_selector_parser:6.1.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:postcss-selector-parser:postcss_selector_parser:6.1.6:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:postcss_selector_parser:postcss-selector-parser:6.1.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:postcss_selector_parser:postcss-selector-parser:6.1.6:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:postcss_selector_parser:postcss_selector_parser:6.1.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:postcss_selector_parser:postcss_selector_parser:6.1.6:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:postcss-selector:postcss-selector-parser:6.1.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:postcss-selector:postcss-selector-parser:6.1.6:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:postcss-selector:postcss_selector_parser:6.1.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:postcss-selector:postcss_selector_parser:6.1.6:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:postcss_selector:postcss-selector-parser:6.1.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:postcss_selector:postcss-selector-parser:6.1.6:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:postcss_selector:postcss_selector_parser:6.1.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:postcss_selector:postcss_selector_parser:6.1.6:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:postcss:postcss-selector-parser:6.1.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:postcss:postcss-selector-parser:6.1.6:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:postcss:postcss_selector_parser:6.1.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:postcss:postcss_selector_parser:6.1.6:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -16527,11 +16572,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/pypdf@6.19.0?package-id=47ba960c9756e34a",
+      "bom-ref": "pkg:pypi/pypdf@6.21.4?package-id=2ddea76b31be9217",
       "type": "library",
       "author": "Mathieu Fenniak <biziqe@mathieu.fenniak.net>",
       "name": "pypdf",
-      "version": "6.19.0",
+      "version": "6.21.4",
       "licenses": [
         {
           "license": {
@@ -16539,8 +16584,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:pypdf_project:pypdf:6.19.0:*:*:*:*:*:*:*",
-      "purl": "pkg:pypi/pypdf@6.19.0",
+      "cpe": "cpe:2.3:a:pypdf_project:pypdf:6.21.4:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/pypdf@6.21.4",
       "properties": [
         {
           "name": "syft:package:foundBy",
@@ -16560,11 +16605,11 @@
         },
         {
           "name": "syft:location:0:path",
-          "value": "/app/.venv/lib/python3.11/site-packages/pypdf-6.19.0.dist-info/METADATA"
+          "value": "/app/.venv/lib/python3.11/site-packages/pypdf-6.21.4.dist-info/METADATA"
         },
         {
           "name": "syft:location:1:path",
-          "value": "/app/.venv/lib/python3.11/site-packages/pypdf-6.19.0.dist-info/RECORD"
+          "value": "/app/.venv/lib/python3.11/site-packages/pypdf-6.21.4.dist-info/RECORD"
         }
       ]
     },
@@ -17545,11 +17590,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/react-router@7.18.4?package-id=252ef52256bd66ea",
+      "bom-ref": "pkg:npm/react-router@7.18.7?package-id=1d7c5200149e1236",
       "type": "library",
       "author": "Remix Software <hello@remix.run>",
       "name": "react-router",
-      "version": "7.18.4",
+      "version": "7.18.7",
       "description": "Declarative routing for React",
       "licenses": [
         {
@@ -17558,8 +17603,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:shopify:react-router:7.18.4:*:*:*:*:node.js:*:*",
-      "purl": "pkg:npm/react-router@7.18.4",
+      "cpe": "cpe:2.3:a:shopify:react-router:7.18.7:*:*:*:*:node.js:*:*",
+      "purl": "pkg:npm/react-router@7.18.7",
       "externalReferences": [
         {
           "url": "https://github.com/remix-run/react-router",
@@ -17590,11 +17635,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/react-router-dom@7.18.4?package-id=c01849b538bcc4cb",
+      "bom-ref": "pkg:npm/react-router-dom@7.18.7?package-id=f59251f92c179d65",
       "type": "library",
       "author": "Remix Software <hello@remix.run>",
       "name": "react-router-dom",
-      "version": "7.18.4",
+      "version": "7.18.7",
       "description": "Declarative routing for React web applications",
       "licenses": [
         {
@@ -17603,8 +17648,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:react-router-dom:react-router-dom:7.18.4:*:*:*:*:*:*:*",
-      "purl": "pkg:npm/react-router-dom@7.18.4",
+      "cpe": "cpe:2.3:a:react-router-dom:react-router-dom:7.18.7:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/react-router-dom@7.18.7",
       "externalReferences": [
         {
           "url": "https://github.com/remix-run/react-router",
@@ -17630,47 +17675,47 @@
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:react-router-dom:react_router_dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:react-router-dom:react_router_dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:react_router_dom:react-router-dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:react_router_dom:react-router-dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:react_router_dom:react_router_dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:react_router_dom:react_router_dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:react-router:react-router-dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:react-router:react-router-dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:react-router:react_router_dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:react-router:react_router_dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:react_router:react-router-dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:react_router:react-router-dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:react_router:react_router_dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:react_router:react_router_dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:remix-run:react-router-dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:remix-run:react-router-dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:remix-run:react_router_dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:remix-run:react_router_dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:react:react-router-dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:react:react-router-dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:react:react_router_dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:react:react_router_dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -18625,11 +18670,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/set-cookie-parser@2.7.2?package-id=71c65aaafdd7fa3d",
+      "bom-ref": "pkg:npm/set-cookie-parser@2.7.3?package-id=7d20e9970c535865",
       "type": "library",
       "author": "Nathan Friedly (http://nfriedly.com/)",
       "name": "set-cookie-parser",
-      "version": "2.7.2",
+      "version": "2.7.3",
       "description": "Parses set-cookie headers into objects",
       "licenses": [
         {
@@ -18638,8 +18683,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:set-cookie-parser:set-cookie-parser:2.7.2:*:*:*:*:*:*:*",
-      "purl": "pkg:npm/set-cookie-parser@2.7.2",
+      "cpe": "cpe:2.3:a:set-cookie-parser:set-cookie-parser:2.7.3:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/set-cookie-parser@2.7.3",
       "externalReferences": [
         {
           "url": "https://github.com/nfriedly/set-cookie-parser",
@@ -18665,47 +18710,47 @@
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:set-cookie-parser:set_cookie_parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:set-cookie-parser:set_cookie_parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:set_cookie_parser:set-cookie-parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:set_cookie_parser:set-cookie-parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:set_cookie_parser:set_cookie_parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:set_cookie_parser:set_cookie_parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:set-cookie:set-cookie-parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:set-cookie:set-cookie-parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:set-cookie:set_cookie_parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:set-cookie:set_cookie_parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:set_cookie:set-cookie-parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:set_cookie:set-cookie-parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:set_cookie:set_cookie_parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:set_cookie:set_cookie_parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nfriedly:set-cookie-parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nfriedly:set-cookie-parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nfriedly:set_cookie_parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nfriedly:set_cookie_parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:set:set-cookie-parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:set:set-cookie-parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:set:set_cookie_parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:set:set_cookie_parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -19012,11 +19057,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/source-map-js@1.2.1?package-id=e56bba47f7a1e171",
+      "bom-ref": "pkg:npm/source-map-js@1.3.0?package-id=a06ce3687744cf6b",
       "type": "library",
       "author": "Valentin 7rulnik Semirulnik <v7rulnik@gmail.com>, Nick Fitzgerald <nfitzgerald@mozilla.com>, Tobias Koppers <tobias.koppers@googlemail.com>, Duncan Beevers <duncan@dweebd.com>, Stephen Crane <scrane@mozilla.com>, Ryan Seddon <seddon.ryan@gmail.com>, Miles Elam <miles.elam@deem.com>, Mihai Bazon <mihai.bazon@gmail.com>, Michael Ficarra <github.public.email@michael.ficarra.me>, Todd Wolfson <todd@twolfson.com>, Alexander Solovyov <alexander@solovyov.net>, Felix Gnass <fgnass@gmail.com>, Conrad Irwin <conrad.irwin@gmail.com>, usrbincc <usrbincc@yahoo.com>, David Glasser <glasser@davidglasser.net>, Chase Douglas <chase@newrelic.com>, Evan Wallace <evan.exe@gmail.com>, Heather Arthur <fayearthur@gmail.com>, Hugh Kennedy <hughskennedy@gmail.com>, David Glasser <glasser@davidglasser.net>, Simon Lydell <simon.lydell@gmail.com>, Jmeas Smith <jellyes2@gmail.com>, Michael Z Goddard <mzgoddard@gmail.com>, azu <azu@users.noreply.github.com>, John Gozde <john@gozde.ca>, Adam Kirkton <akirkton@truefitinnovation.com>, Chris Montgomery <christopher.montgomery@dowjones.com>, J. Ryan Stinnett <jryans@gmail.com>, Jack Herrington <jherrington@walmartlabs.com>, Chris Truter <jeffpalentine@gmail.com>, Daniel Espeset <daniel@danielespeset.com>, Jamie Wong <jamie.lf.wong@gmail.com>, Eddy Bru\u00ebl <ejpbruel@mozilla.com>, Hawken Rives <hawkrives@gmail.com>, Gilad Peleg <giladp007@gmail.com>, djchie <djchie.dev@gmail.com>, Gary Ye <garysye@gmail.com>, Nicolas Laleve\u0301e <nicolas.lalevee@hibnet.org>",
       "name": "source-map-js",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "description": "Generates and consumes source maps",
       "licenses": [
         {
@@ -19025,8 +19070,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:source-map-js:source-map-js:1.2.1:*:*:*:*:*:*:*",
-      "purl": "pkg:npm/source-map-js@1.2.1",
+      "cpe": "cpe:2.3:a:source-map-js:source-map-js:1.3.0:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/source-map-js@1.3.0",
       "externalReferences": [
         {
           "url": "https://github.com/7rulnik/source-map-js",
@@ -19052,47 +19097,47 @@
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:source-map-js:source_map_js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:source-map-js:source_map_js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:source_map_js:source-map-js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:source_map_js:source-map-js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:source_map_js:source_map_js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:source_map_js:source_map_js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:source-map:source-map-js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:source-map:source-map-js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:source-map:source_map_js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:source-map:source_map_js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:source_map:source-map-js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:source_map:source-map-js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:source_map:source_map_js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:source_map:source_map_js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:7rulnik:source-map-js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:7rulnik:source-map-js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:7rulnik:source_map_js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:7rulnik:source_map_js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:source:source-map-js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:source:source-map-js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:source:source_map_js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:source:source_map_js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -20886,10 +20931,10 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/virtualenv@21.14.5?package-id=2a9b3e88372f89a2",
+      "bom-ref": "pkg:pypi/virtualenv@21.16.0?package-id=1fd63e3edc0d3201",
       "type": "library",
       "name": "virtualenv",
-      "version": "21.14.5",
+      "version": "21.16.0",
       "licenses": [
         {
           "license": {
@@ -20897,8 +20942,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:python-virtualenv:python-virtualenv:21.14.5:*:*:*:*:*:*:*",
-      "purl": "pkg:pypi/virtualenv@21.14.5",
+      "cpe": "cpe:2.3:a:python-virtualenv:python-virtualenv:21.16.0:*:*:*:*:*:*:*",
+      "purl": "pkg:pypi/virtualenv@21.16.0",
       "properties": [
         {
           "name": "syft:package:foundBy",
@@ -20918,64 +20963,64 @@
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python-virtualenv:python_virtualenv:21.14.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python-virtualenv:python_virtualenv:21.16.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python_virtualenv:python-virtualenv:21.14.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python_virtualenv:python-virtualenv:21.16.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python_virtualenv:python_virtualenv:21.14.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python_virtualenv:python_virtualenv:21.16.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python-virtualenv:virtualenv:21.14.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python-virtualenv:virtualenv:21.16.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python_virtualenv:virtualenv:21.14.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python_virtualenv:virtualenv:21.16.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:virtualenv:python-virtualenv:21.14.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:virtualenv:python-virtualenv:21.16.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:virtualenv:python_virtualenv:21.14.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:virtualenv:python_virtualenv:21.16.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python:python-virtualenv:21.14.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python:python-virtualenv:21.16.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python:python_virtualenv:21.14.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python:python_virtualenv:21.16.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:virtualenv:virtualenv:21.14.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:virtualenv:virtualenv:21.16.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:python:virtualenv:21.14.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:python:virtualenv:21.16.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
-          "value": "/app/.venv/lib/python3.11/site-packages/virtualenv-21.14.5.dist-info/METADATA"
+          "value": "/app/.venv/lib/python3.11/site-packages/virtualenv-21.16.0.dist-info/METADATA"
         },
         {
           "name": "syft:location:1:path",
-          "value": "/app/.venv/lib/python3.11/site-packages/virtualenv-21.14.5.dist-info/RECORD"
+          "value": "/app/.venv/lib/python3.11/site-packages/virtualenv-21.16.0.dist-info/RECORD"
         }
       ]
     },
     {
-      "bom-ref": "pkg:npm/vite@5.4.21?package-id=75945382fe33507f",
+      "bom-ref": "pkg:npm/vite@6.4.6?package-id=3ed951f4664513a8",
       "type": "library",
       "author": "Evan You",
       "name": "vite",
-      "version": "5.4.21",
+      "version": "6.4.6",
       "description": "Native-ESM powered web dev build tool",
       "licenses": [
         {
@@ -20984,8 +21029,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:vitejs:vite:5.4.21:*:*:*:*:node.js:*:*",
-      "purl": "pkg:npm/vite@5.4.21",
+      "cpe": "cpe:2.3:a:vitejs:vite:6.4.6:*:*:*:*:node.js:*:*",
+      "purl": "pkg:npm/vite@6.4.6",
       "externalReferences": [
         {
           "url": "git+https://github.com/vitejs/vite.git",
@@ -21313,16 +21358,16 @@
       "ref": "pkg:pypi/auth0-api-python@1.0.0b10?package-id=45aecc0d6cf5de37",
       "dependsOn": [
         "pkg:pypi/ada-url@1.32.0?package-id=bc06e3d253f01de8",
-        "pkg:pypi/authlib@1.8.0?package-id=096170307fb94b46",
+        "pkg:pypi/authlib@1.9.11?package-id=09277ccfafe7da65",
         "pkg:pypi/httpx@0.28.1?package-id=97c80dd440712a7e",
         "pkg:pypi/requests@2.34.2?package-id=c962a3fc88a8c6fa"
       ]
     },
     {
-      "ref": "pkg:pypi/authlib@1.8.0?package-id=096170307fb94b46",
+      "ref": "pkg:pypi/authlib@1.9.11?package-id=09277ccfafe7da65",
       "dependsOn": [
         "pkg:pypi/cryptography@50.0.2?package-id=b470f20f77e59bff",
-        "pkg:pypi/joserfc@1.7.5?package-id=d37ded0a466140e0"
+        "pkg:pypi/joserfc@1.8.0?package-id=df303ec4fb02244f"
       ]
     },
     {
@@ -21338,14 +21383,14 @@
         "pkg:pypi/keyring@25.7.0?package-id=ac981147a83d938f",
         "pkg:pypi/packaging@26.3?package-id=62a8afa9a71e394f",
         "pkg:pypi/pyproject-hooks@1.3.3?package-id=a994a07729764b66",
-        "pkg:pypi/virtualenv@21.14.5?package-id=2a9b3e88372f89a2"
+        "pkg:pypi/virtualenv@21.16.0?package-id=1fd63e3edc0d3201"
       ]
     },
     {
       "ref": "pkg:pypi/cachecontrol@0.14.4?package-id=2f572e7df25f0308",
       "dependsOn": [
         "pkg:pypi/cachecontrol@0.14.4?package-id=2f572e7df25f0308",
-        "pkg:pypi/filelock@4.0.12?package-id=4f111ae77959bcb1",
+        "pkg:pypi/filelock@4.3.3?package-id=546ebebb0370f6dc",
         "pkg:pypi/msgpack@1.2.3?package-id=ee5df7117bc59951",
         "pkg:pypi/pytest@9.1.1?package-id=abe4fd02a9c08dd0",
         "pkg:pypi/requests@2.34.2?package-id=c962a3fc88a8c6fa"
@@ -21423,7 +21468,7 @@
       "ref": "pkg:pypi/httpcore@1.0.9?package-id=df6cf35bd5df9fd6",
       "dependsOn": [
         "pkg:pypi/anyio@4.15.1?package-id=9d317dea03d42304",
-        "pkg:pypi/certifi@2026.7.22?package-id=e1da4782735b3ae6",
+        "pkg:pypi/certifi@2026.11.20?package-id=a34fde46b333d220",
         "pkg:pypi/h11@0.16.0?package-id=96f51310486ea6ee"
       ]
     },
@@ -21444,7 +21489,7 @@
       "ref": "pkg:pypi/httpx@0.28.1?package-id=97c80dd440712a7e",
       "dependsOn": [
         "pkg:pypi/anyio@4.15.1?package-id=9d317dea03d42304",
-        "pkg:pypi/certifi@2026.7.22?package-id=e1da4782735b3ae6",
+        "pkg:pypi/certifi@2026.11.20?package-id=a34fde46b333d220",
         "pkg:pypi/click@8.5.0?package-id=2ee9ab83a36ede30",
         "pkg:pypi/httpcore@1.0.9?package-id=df6cf35bd5df9fd6",
         "pkg:pypi/idna@3.20?package-id=94a80261b4881393",
@@ -21500,7 +21545,7 @@
       ]
     },
     {
-      "ref": "pkg:pypi/joserfc@1.7.5?package-id=d37ded0a466140e0",
+      "ref": "pkg:pypi/joserfc@1.8.0?package-id=df303ec4fb02244f",
       "dependsOn": [
         "pkg:pypi/cryptography@50.0.2?package-id=b470f20f77e59bff"
       ]
@@ -21571,7 +21616,7 @@
         "pkg:pypi/shellingham@1.5.4?package-id=ec129c61b1a71f22",
         "pkg:pypi/tomlkit@0.15.1?package-id=f908ade8183bfc3f",
         "pkg:pypi/trove-classifiers@2026.9.21.13?package-id=eadf4d1f50ae12df",
-        "pkg:pypi/virtualenv@21.14.5?package-id=2a9b3e88372f89a2"
+        "pkg:pypi/virtualenv@21.16.0?package-id=1fd63e3edc0d3201"
       ]
     },
     {
@@ -21608,7 +21653,7 @@
       ]
     },
     {
-      "ref": "pkg:pypi/pypdf@6.19.0?package-id=47ba960c9756e34a",
+      "ref": "pkg:pypi/pypdf@6.21.4?package-id=2ddea76b31be9217",
       "dependsOn": [
         "pkg:pypi/cryptography@50.0.2?package-id=b470f20f77e59bff",
         "pkg:pypi/typing-extensions@4.16.0?package-id=6e0e0008f461671c"
@@ -21627,7 +21672,7 @@
     {
       "ref": "pkg:pypi/python-discovery@1.6.1?package-id=493e595cee4d2041",
       "dependsOn": [
-        "pkg:pypi/filelock@4.0.12?package-id=4f111ae77959bcb1"
+        "pkg:pypi/filelock@4.3.3?package-id=546ebebb0370f6dc"
       ]
     },
     {
@@ -21652,7 +21697,7 @@
     {
       "ref": "pkg:pypi/requests@2.34.2?package-id=c962a3fc88a8c6fa",
       "dependsOn": [
-        "pkg:pypi/certifi@2026.7.22?package-id=e1da4782735b3ae6",
+        "pkg:pypi/certifi@2026.11.20?package-id=a34fde46b333d220",
         "pkg:pypi/charset-normalizer@3.5.2?package-id=3f0b67640f6f3bf1",
         "pkg:pypi/idna@3.20?package-id=94a80261b4881393",
         "pkg:pypi/urllib3@2.8.0?package-id=fc165bd7e1d06bca"
@@ -21686,10 +21731,10 @@
       ]
     },
     {
-      "ref": "pkg:pypi/virtualenv@21.14.5?package-id=2a9b3e88372f89a2",
+      "ref": "pkg:pypi/virtualenv@21.16.0?package-id=1fd63e3edc0d3201",
       "dependsOn": [
         "pkg:pypi/distlib@0.4.3?package-id=9ef84adccbbb9206",
-        "pkg:pypi/filelock@4.0.12?package-id=4f111ae77959bcb1",
+        "pkg:pypi/filelock@4.3.3?package-id=546ebebb0370f6dc",
         "pkg:pypi/packaging@26.3?package-id=62a8afa9a71e394f",
         "pkg:pypi/platformdirs@4.12.3?package-id=1e8f425c851e76a8",
         "pkg:pypi/python-discovery@1.6.1?package-id=493e595cee4d2041",

@@ -10,7 +10,9 @@ from typing import Optional, cast
 
 from openai import OpenAI
 from pydantic import BaseModel, Field, create_model
-from sqlalchemy import Float, ForeignKey, Integer, String, select, update
+from sqlalchemy import Float, ForeignKey, Integer, String, case, select, update
+from sqlalchemy.dialects.postgresql import insert as postgresql_insert
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
@@ -281,10 +283,7 @@ def _persist_discovered_skills(session: Session, skills: list[DiscoveredSkill]) 
             catalog[normalized] = row
 
     session.flush()
-    existing_connections = {
-        (row.skill_a_id, row.skill_b_id): row
-        for row in session.scalars(select(SkillConnectionTable))
-    }
+    connection_distances: dict[tuple[int, int], float] = {}
     for skill in skills:
         source = catalog.get(_normalized_name(skill.skill_name))
         if source is None:
@@ -294,17 +293,46 @@ def _persist_discovered_skills(session: Session, skills: list[DiscoveredSkill]) 
             if target is None or target.id == source.id:
                 continue
             edge_key = (min(source.id, target.id), max(source.id, target.id))
-            existing = existing_connections.get(edge_key)
-            if existing is None:
-                existing = SkillConnectionTable(
-                    skill_a_id=edge_key[0],
-                    skill_b_id=edge_key[1],
-                    distance=connection.distance,
+            existing_distance = connection_distances.get(edge_key)
+            if existing_distance is None or connection.distance < existing_distance:
+                connection_distances[edge_key] = connection.distance
+
+    if not connection_distances:
+        return
+
+    bind = session.get_bind()
+    if bind.dialect.name == "postgresql":
+        insert_connection = postgresql_insert
+    elif bind.dialect.name == "sqlite":
+        insert_connection = sqlite_insert
+    else:
+        raise RuntimeError(
+            f"Skill connection upserts are unsupported for {bind.dialect.name}"
+        )
+
+    table = SkillConnectionTable.__table__
+    statement = insert_connection(SkillConnectionTable).values(
+        [
+            {
+                "skill_a_id": skill_a_id,
+                "skill_b_id": skill_b_id,
+                "distance": distance,
+            }
+            for (skill_a_id, skill_b_id), distance in connection_distances.items()
+        ]
+    )
+    excluded_distance = statement.excluded.distance
+    session.execute(
+        statement.on_conflict_do_update(
+            index_elements=[table.c.skill_a_id, table.c.skill_b_id],
+            set_={
+                "distance": case(
+                    (excluded_distance < table.c.distance, excluded_distance),
+                    else_=table.c.distance,
                 )
-                session.add(existing)
-                existing_connections[edge_key] = existing
-            else:
-                existing.distance = min(existing.distance, connection.distance)
+            },
+        )
+    )
 
 
 def detect_document_skills(
