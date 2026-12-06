@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:61eade4c-8e65-408b-959b-a3c31a95f58a",
+  "serialNumber": "urn:uuid:c02456bc-b26c-47e1-bb70-ff36e3eef5f7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-06T21:49:40Z",
+    "timestamp": "2026-12-06T21:52:52Z",
     "tools": {
       "components": [
         {
@@ -1844,10 +1844,10 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/%40esbuild/linux-x64@0.21.5?package-id=e84086195f727651",
+      "bom-ref": "pkg:npm/%40esbuild/linux-x64@0.25.12?package-id=671ec6abfd3b675a",
       "type": "library",
       "name": "@esbuild/linux-x64",
-      "version": "0.21.5",
+      "version": "0.25.12",
       "description": "The Linux 64-bit binary for esbuild, a JavaScript bundler.",
       "licenses": [
         {
@@ -1856,8 +1856,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:\\@esbuild\\/linux-x64:\\@esbuild\\/linux-x64:0.21.5:*:*:*:*:*:*:*",
-      "purl": "pkg:npm/%40esbuild/linux-x64@0.21.5",
+      "cpe": "cpe:2.3:a:\\@esbuild\\/linux-x64:\\@esbuild\\/linux-x64:0.25.12:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40esbuild/linux-x64@0.25.12",
       "externalReferences": [
         {
           "url": "git+https://github.com/evanw/esbuild.git",
@@ -1883,23 +1883,23 @@
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:\\@esbuild\\/linux-x64:\\@esbuild\\/linux_x64:0.21.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:\\@esbuild\\/linux-x64:\\@esbuild\\/linux_x64:0.25.12:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:\\@esbuild\\/linux_x64:\\@esbuild\\/linux-x64:0.21.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:\\@esbuild\\/linux_x64:\\@esbuild\\/linux-x64:0.25.12:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:\\@esbuild\\/linux_x64:\\@esbuild\\/linux_x64:0.21.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:\\@esbuild\\/linux_x64:\\@esbuild\\/linux_x64:0.25.12:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:\\@esbuild\\/linux:\\@esbuild\\/linux-x64:0.21.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:\\@esbuild\\/linux:\\@esbuild\\/linux-x64:0.25.12:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:\\@esbuild\\/linux:\\@esbuild\\/linux_x64:0.21.5:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:\\@esbuild\\/linux:\\@esbuild\\/linux_x64:0.25.12:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -6741,59 +6741,6 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/cssesc@3.0.0?package-id=e25fc7552ce596e7",
-      "type": "library",
-      "author": "Mathias Bynens (https://mathiasbynens.be/)",
-      "name": "cssesc",
-      "version": "3.0.0",
-      "description": "A JavaScript library for escaping CSS strings and identifiers while generating the shortest possible ASCII-only output.",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "cpe": "cpe:2.3:a:mathiasbynens:cssesc:3.0.0:*:*:*:*:*:*:*",
-      "purl": "pkg:npm/cssesc@3.0.0",
-      "externalReferences": [
-        {
-          "url": "https://github.com/mathiasbynens/cssesc.git",
-          "type": "distribution"
-        },
-        {
-          "url": "https://mths.be/cssesc",
-          "type": "website"
-        }
-      ],
-      "properties": [
-        {
-          "name": "syft:package:foundBy",
-          "value": "javascript-package-cataloger"
-        },
-        {
-          "name": "syft:package:language",
-          "value": "javascript"
-        },
-        {
-          "name": "syft:package:type",
-          "value": "npm"
-        },
-        {
-          "name": "syft:package:metadataType",
-          "value": "javascript-npm-package"
-        },
-        {
-          "name": "syft:cpe23",
-          "value": "cpe:2.3:a:cssesc:cssesc:3.0.0:*:*:*:*:*:*:*"
-        },
-        {
-          "name": "syft:location:0:path",
-          "value": "/frontend/node_modules/cssesc/package.json"
-        }
-      ]
-    },
-    {
       "bom-ref": "pkg:npm/debug@4.4.3?package-id=f8e8e0b7745722c1",
       "type": "library",
       "author": "Josh Junon (https://github.com/qix-), TJ Holowaychuk <tj@vision-media.ca>, Nathan Rajlich <nathan@tootallnate.net> (http://n8.io), Andrew Rhyne <rhyneandrew@gmail.com>",
@@ -7615,10 +7562,10 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/esbuild@0.21.5?package-id=d4588c0ed9a1d11c",
+      "bom-ref": "pkg:npm/esbuild@0.25.12?package-id=6913cce3529302ec",
       "type": "library",
       "name": "esbuild",
-      "version": "0.21.5",
+      "version": "0.25.12",
       "description": "An extremely fast JavaScript and CSS bundler and minifier.",
       "licenses": [
         {
@@ -7627,8 +7574,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:esbuild:esbuild:0.21.5:*:*:*:*:*:*:*",
-      "purl": "pkg:npm/esbuild@0.21.5",
+      "cpe": "cpe:2.3:a:esbuild:esbuild:0.25.12:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/esbuild@0.25.12",
       "externalReferences": [
         {
           "url": "git+https://github.com/evanw/esbuild.git",
@@ -8009,6 +7956,59 @@
         {
           "name": "syft:location:0:path",
           "value": "/frontend/node_modules/tinyglobby/node_modules/fdir/package.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/fdir@6.5.0?package-id=17775a04816a47b7",
+      "type": "library",
+      "author": "thecodrr <thecodrr@protonmail.com>",
+      "name": "fdir",
+      "version": "6.5.0",
+      "description": "The fastest directory crawler & globbing alternative to glob, fast-glob, & tiny-glob. Crawls 1m files in < 1s",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:thecodrr:fdir:6.5.0:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/fdir@6.5.0",
+      "externalReferences": [
+        {
+          "url": "git+https://github.com/thecodrr/fdir.git",
+          "type": "distribution"
+        },
+        {
+          "url": "https://github.com/thecodrr/fdir#readme",
+          "type": "website"
+        }
+      ],
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-package-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:fdir:fdir:6.5.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/frontend/node_modules/vite/node_modules/fdir/package.json"
         }
       ]
     },
@@ -13964,6 +13964,51 @@
       ]
     },
     {
+      "bom-ref": "pkg:npm/picomatch@4.0.7?package-id=3f3ee65e1a09e36e",
+      "type": "library",
+      "author": "Jon Schlinkert (https://github.com/jonschlinkert)",
+      "name": "picomatch",
+      "version": "4.0.7",
+      "description": "Blazing fast and accurate glob matcher written in JavaScript, with no dependencies and full support for standard and extended Bash glob features, including braces, extglobs, POSIX brackets, and regular expressions.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:jonschlinkert:picomatch:4.0.7:*:*:*:*:node.js:*:*",
+      "purl": "pkg:npm/picomatch@4.0.7",
+      "externalReferences": [
+        {
+          "url": "https://github.com/micromatch/picomatch",
+          "type": "website"
+        }
+      ],
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-package-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/frontend/node_modules/vite/node_modules/picomatch/package.json"
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:pypi/pip@26.3?package-id=a0c5c41a3a62a512",
       "type": "library",
       "author": "The pip developers <distutils-sig@python.org>",
@@ -15107,11 +15152,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/postcss-selector-parser@6.1.4?package-id=8b485ad038a14c8a",
+      "bom-ref": "pkg:npm/postcss-selector-parser@6.1.6?package-id=152057c866518f42",
       "type": "library",
       "author": "Ben Briggs <beneb.info@gmail.com> (http://beneb.info), Chris Eppstein <chris@eppsteins.net> (http://twitter.com/chriseppstein)",
       "name": "postcss-selector-parser",
-      "version": "6.1.4",
+      "version": "6.1.6",
       "description": "Selector parser with built in methods for working with selector strings.",
       "licenses": [
         {
@@ -15120,8 +15165,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:postcss-selector-parser:postcss-selector-parser:6.1.4:*:*:*:*:*:*:*",
-      "purl": "pkg:npm/postcss-selector-parser@6.1.4",
+      "cpe": "cpe:2.3:a:postcss-selector-parser:postcss-selector-parser:6.1.6:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/postcss-selector-parser@6.1.6",
       "externalReferences": [
         {
           "url": "https://github.com/postcss/postcss-selector-parser.git",
@@ -15151,39 +15196,39 @@
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:postcss-selector-parser:postcss_selector_parser:6.1.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:postcss-selector-parser:postcss_selector_parser:6.1.6:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:postcss_selector_parser:postcss-selector-parser:6.1.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:postcss_selector_parser:postcss-selector-parser:6.1.6:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:postcss_selector_parser:postcss_selector_parser:6.1.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:postcss_selector_parser:postcss_selector_parser:6.1.6:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:postcss-selector:postcss-selector-parser:6.1.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:postcss-selector:postcss-selector-parser:6.1.6:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:postcss-selector:postcss_selector_parser:6.1.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:postcss-selector:postcss_selector_parser:6.1.6:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:postcss_selector:postcss-selector-parser:6.1.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:postcss_selector:postcss-selector-parser:6.1.6:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:postcss_selector:postcss_selector_parser:6.1.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:postcss_selector:postcss_selector_parser:6.1.6:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:postcss:postcss-selector-parser:6.1.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:postcss:postcss-selector-parser:6.1.6:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:postcss:postcss_selector_parser:6.1.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:postcss:postcss_selector_parser:6.1.6:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -17545,11 +17590,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/react-router@7.18.4?package-id=252ef52256bd66ea",
+      "bom-ref": "pkg:npm/react-router@7.18.7?package-id=1d7c5200149e1236",
       "type": "library",
       "author": "Remix Software <hello@remix.run>",
       "name": "react-router",
-      "version": "7.18.4",
+      "version": "7.18.7",
       "description": "Declarative routing for React",
       "licenses": [
         {
@@ -17558,8 +17603,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:shopify:react-router:7.18.4:*:*:*:*:node.js:*:*",
-      "purl": "pkg:npm/react-router@7.18.4",
+      "cpe": "cpe:2.3:a:shopify:react-router:7.18.7:*:*:*:*:node.js:*:*",
+      "purl": "pkg:npm/react-router@7.18.7",
       "externalReferences": [
         {
           "url": "https://github.com/remix-run/react-router",
@@ -17590,11 +17635,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/react-router-dom@7.18.4?package-id=c01849b538bcc4cb",
+      "bom-ref": "pkg:npm/react-router-dom@7.18.7?package-id=f59251f92c179d65",
       "type": "library",
       "author": "Remix Software <hello@remix.run>",
       "name": "react-router-dom",
-      "version": "7.18.4",
+      "version": "7.18.7",
       "description": "Declarative routing for React web applications",
       "licenses": [
         {
@@ -17603,8 +17648,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:react-router-dom:react-router-dom:7.18.4:*:*:*:*:*:*:*",
-      "purl": "pkg:npm/react-router-dom@7.18.4",
+      "cpe": "cpe:2.3:a:react-router-dom:react-router-dom:7.18.7:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/react-router-dom@7.18.7",
       "externalReferences": [
         {
           "url": "https://github.com/remix-run/react-router",
@@ -17630,47 +17675,47 @@
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:react-router-dom:react_router_dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:react-router-dom:react_router_dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:react_router_dom:react-router-dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:react_router_dom:react-router-dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:react_router_dom:react_router_dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:react_router_dom:react_router_dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:react-router:react-router-dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:react-router:react-router-dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:react-router:react_router_dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:react-router:react_router_dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:react_router:react-router-dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:react_router:react-router-dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:react_router:react_router_dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:react_router:react_router_dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:remix-run:react-router-dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:remix-run:react-router-dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:remix-run:react_router_dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:remix-run:react_router_dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:react:react-router-dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:react:react-router-dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:react:react_router_dom:7.18.4:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:react:react_router_dom:7.18.7:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -18625,11 +18670,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/set-cookie-parser@2.7.2?package-id=71c65aaafdd7fa3d",
+      "bom-ref": "pkg:npm/set-cookie-parser@2.7.3?package-id=7d20e9970c535865",
       "type": "library",
       "author": "Nathan Friedly (http://nfriedly.com/)",
       "name": "set-cookie-parser",
-      "version": "2.7.2",
+      "version": "2.7.3",
       "description": "Parses set-cookie headers into objects",
       "licenses": [
         {
@@ -18638,8 +18683,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:set-cookie-parser:set-cookie-parser:2.7.2:*:*:*:*:*:*:*",
-      "purl": "pkg:npm/set-cookie-parser@2.7.2",
+      "cpe": "cpe:2.3:a:set-cookie-parser:set-cookie-parser:2.7.3:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/set-cookie-parser@2.7.3",
       "externalReferences": [
         {
           "url": "https://github.com/nfriedly/set-cookie-parser",
@@ -18665,47 +18710,47 @@
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:set-cookie-parser:set_cookie_parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:set-cookie-parser:set_cookie_parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:set_cookie_parser:set-cookie-parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:set_cookie_parser:set-cookie-parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:set_cookie_parser:set_cookie_parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:set_cookie_parser:set_cookie_parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:set-cookie:set-cookie-parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:set-cookie:set-cookie-parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:set-cookie:set_cookie_parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:set-cookie:set_cookie_parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:set_cookie:set-cookie-parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:set_cookie:set-cookie-parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:set_cookie:set_cookie_parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:set_cookie:set_cookie_parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nfriedly:set-cookie-parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nfriedly:set-cookie-parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:nfriedly:set_cookie_parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:nfriedly:set_cookie_parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:set:set-cookie-parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:set:set-cookie-parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:set:set_cookie_parser:2.7.2:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:set:set_cookie_parser:2.7.3:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -19012,11 +19057,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/source-map-js@1.2.1?package-id=e56bba47f7a1e171",
+      "bom-ref": "pkg:npm/source-map-js@1.3.0?package-id=a06ce3687744cf6b",
       "type": "library",
       "author": "Valentin 7rulnik Semirulnik <v7rulnik@gmail.com>, Nick Fitzgerald <nfitzgerald@mozilla.com>, Tobias Koppers <tobias.koppers@googlemail.com>, Duncan Beevers <duncan@dweebd.com>, Stephen Crane <scrane@mozilla.com>, Ryan Seddon <seddon.ryan@gmail.com>, Miles Elam <miles.elam@deem.com>, Mihai Bazon <mihai.bazon@gmail.com>, Michael Ficarra <github.public.email@michael.ficarra.me>, Todd Wolfson <todd@twolfson.com>, Alexander Solovyov <alexander@solovyov.net>, Felix Gnass <fgnass@gmail.com>, Conrad Irwin <conrad.irwin@gmail.com>, usrbincc <usrbincc@yahoo.com>, David Glasser <glasser@davidglasser.net>, Chase Douglas <chase@newrelic.com>, Evan Wallace <evan.exe@gmail.com>, Heather Arthur <fayearthur@gmail.com>, Hugh Kennedy <hughskennedy@gmail.com>, David Glasser <glasser@davidglasser.net>, Simon Lydell <simon.lydell@gmail.com>, Jmeas Smith <jellyes2@gmail.com>, Michael Z Goddard <mzgoddard@gmail.com>, azu <azu@users.noreply.github.com>, John Gozde <john@gozde.ca>, Adam Kirkton <akirkton@truefitinnovation.com>, Chris Montgomery <christopher.montgomery@dowjones.com>, J. Ryan Stinnett <jryans@gmail.com>, Jack Herrington <jherrington@walmartlabs.com>, Chris Truter <jeffpalentine@gmail.com>, Daniel Espeset <daniel@danielespeset.com>, Jamie Wong <jamie.lf.wong@gmail.com>, Eddy Bru\u00ebl <ejpbruel@mozilla.com>, Hawken Rives <hawkrives@gmail.com>, Gilad Peleg <giladp007@gmail.com>, djchie <djchie.dev@gmail.com>, Gary Ye <garysye@gmail.com>, Nicolas Laleve\u0301e <nicolas.lalevee@hibnet.org>",
       "name": "source-map-js",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "description": "Generates and consumes source maps",
       "licenses": [
         {
@@ -19025,8 +19070,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:source-map-js:source-map-js:1.2.1:*:*:*:*:*:*:*",
-      "purl": "pkg:npm/source-map-js@1.2.1",
+      "cpe": "cpe:2.3:a:source-map-js:source-map-js:1.3.0:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/source-map-js@1.3.0",
       "externalReferences": [
         {
           "url": "https://github.com/7rulnik/source-map-js",
@@ -19052,47 +19097,47 @@
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:source-map-js:source_map_js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:source-map-js:source_map_js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:source_map_js:source-map-js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:source_map_js:source-map-js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:source_map_js:source_map_js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:source_map_js:source_map_js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:source-map:source-map-js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:source-map:source-map-js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:source-map:source_map_js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:source-map:source_map_js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:source_map:source-map-js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:source_map:source-map-js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:source_map:source_map_js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:source_map:source_map_js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:7rulnik:source-map-js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:7rulnik:source-map-js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:7rulnik:source_map_js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:7rulnik:source_map_js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:source:source-map-js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:source:source-map-js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:cpe23",
-          "value": "cpe:2.3:a:source:source_map_js:1.2.1:*:*:*:*:*:*:*"
+          "value": "cpe:2.3:a:source:source_map_js:1.3.0:*:*:*:*:*:*:*"
         },
         {
           "name": "syft:location:0:path",
@@ -20971,11 +21016,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/vite@5.4.21?package-id=75945382fe33507f",
+      "bom-ref": "pkg:npm/vite@6.4.6?package-id=3ed951f4664513a8",
       "type": "library",
       "author": "Evan You",
       "name": "vite",
-      "version": "5.4.21",
+      "version": "6.4.6",
       "description": "Native-ESM powered web dev build tool",
       "licenses": [
         {
@@ -20984,8 +21029,8 @@
           }
         }
       ],
-      "cpe": "cpe:2.3:a:vitejs:vite:5.4.21:*:*:*:*:node.js:*:*",
-      "purl": "pkg:npm/vite@5.4.21",
+      "cpe": "cpe:2.3:a:vitejs:vite:6.4.6:*:*:*:*:node.js:*:*",
+      "purl": "pkg:npm/vite@6.4.6",
       "externalReferences": [
         {
           "url": "git+https://github.com/vitejs/vite.git",
