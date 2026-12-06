@@ -218,7 +218,8 @@ def test_txt_upload_is_rejected(tmp_path):
         headers=fake_headers,
     )
 
-    assert not (tmp_path / "resume.txt").exists()
+    assert response.status_code == 400
+    assert not list(tmp_path.iterdir())
 
 
 # Tests if a dummy png resume is rejected
@@ -239,7 +240,8 @@ def test_png_upload_is_rejected(tmp_path):
         headers=fake_headers,
     )
 
-    assert not (tmp_path / "resume.png").exists()
+    assert response.status_code == 400
+    assert not list(tmp_path.iterdir())
 
 
 # Tests if extracted skills are displayed on the user profile
