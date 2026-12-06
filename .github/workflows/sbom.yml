@@ -94,7 +94,7 @@ jobs:
         { echo '```'; cat doc/vulnerability-report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
     - name: Upload SBOM and vulnerability report
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: SBOM
         path: |
