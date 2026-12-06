@@ -17,7 +17,7 @@ jobs:
               with:
                 role-to-assume: arn:aws:iam::853255354248:role/github-actions-access
                 aws-region: us-east-2
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
             - name: Get AWS secrets
               uses: aws-actions/aws-secretsmanager-get-secrets@v3
               with:

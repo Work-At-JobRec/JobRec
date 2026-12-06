@@ -4,7 +4,7 @@ jobs:
   secret_scan:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
       with:
         # Full history: gitleaks scans <before>^..<after>, which a shallow clone doesn't have (#223).
         fetch-depth: 0
