@@ -81,7 +81,9 @@ Skill extraction, which is not a plan criterion: all 5 participants said JobRec 
 - **Kind of feedback:** UAT #1 feedback was about the interface (upload state, location search, where skills appear). UAT #2 feedback was about recommendation quality: seniority limits, required versus preferred skills, and a skill marked missing that the resume covers.
 - **Method:** UAT #1 used the plan's survey and a shared sample resume. UAT #2 used participants' own resumes but a different survey, so the two rounds' satisfaction results can't be compared.
 
-## Before the final demo
+## Before the final presentation (2026-12-11)
+
+Due Tuesday, 2026-12-08.
 
 - Rerun the sessions with the plan's survey questions and the SUS statements, recording the deployed revision and each recommended job's link, so every answer can be traced to a stored listing.
 - Reproduce the reported recommendation issues against current listings and file confirmed defects ([#253](https://github.com/Work-At-JobRec/JobRec/issues/253)).
