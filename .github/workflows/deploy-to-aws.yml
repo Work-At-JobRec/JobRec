@@ -41,10 +41,20 @@ jobs:
                 SSL_PRIVATE: ${{ secrets.SSL_PRIVATE }}
                 JOBREC_DOMAIN: ${{ secrets.JOBREC_DOMAIN }}
               run: |
-                echo "$PEM_KEY" > lightsail_key.pem
-                echo "$SSL_FULLCHAIN" > fullchain.pem
-                echo "$SSL_PRIVATE" > privkey.pem
+                set -Eeuo pipefail
+                printf '%s\n' "$PEM_KEY" > lightsail_key.pem
+                printf '%s\n' "$SSL_FULLCHAIN" > fullchain.pem
+                printf '%s\n' "$SSL_PRIVATE" > privkey.pem
                 chmod 600 lightsail_key.pem
+                chmod 600 privkey.pem
+                openssl x509 -in fullchain.pem -noout
+                openssl pkey -in privkey.pem -noout
+                cert_public_key=$(openssl x509 -in fullchain.pem -pubkey -noout | openssl dgst -sha256)
+                private_public_key=$(openssl pkey -in privkey.pem -pubout | openssl dgst -sha256)
+                if [[ "$cert_public_key" != "$private_public_key" ]]; then
+                  echo "SSL certificate and private key do not match" >&2
+                  exit 1
+                fi
                 # make directories before copy
                 ssh -o StrictHostKeyChecking=no -i lightsail_key.pem $LIGHTSAIL_USER@$LIGHTSAIL_IP << 'ENDSSH'
                 sudo mkdir -p /opt/jobrec/tmp
@@ -58,7 +68,8 @@ jobs:
                 scp -o StrictHostKeyChecking=no -i lightsail_key.pem fullchain.pem $LIGHTSAIL_USER@$LIGHTSAIL_IP:/opt/jobrec/tmp/
                 scp -o StrictHostKeyChecking=no -i lightsail_key.pem privkey.pem $LIGHTSAIL_USER@$LIGHTSAIL_IP:/opt/jobrec/tmp/
                 ssh -o StrictHostKeyChecking=no -i lightsail_key.pem $LIGHTSAIL_USER@$LIGHTSAIL_IP << 'ENDSSH'
-                sudo dnf install nginx python3.11 python3.11-devel python3.11-pip make automake gcc gcc-c++
+                set -Eeuo pipefail
+                sudo dnf -y install nginx python3.11 python3.11-devel python3.11-pip make automake gcc gcc-c++
                 pip3.11 install wheel poetry
                 # backend setup
                 cd /opt/jobrec/tmp
@@ -74,18 +85,17 @@ jobs:
                 sudo cp -f deploy/*.service /etc/systemd/system
                 sudo cp -f deploy/*.timer /etc/systemd/system/
                 sudo cp -f deploy/nginx/jobrec.conf /etc/nginx/conf.d/jobrec.conf
-                sudo mkdir -p /etc/letsencrypt/live/${{ secrets.JOBREC_DOMAIN }}/
-                sudo cp -f privkey.pem /etc/letsencrypt/live/${{ secrets.JOBREC_DOMAIN }}/
-                sudo cp -f fullchain.pem /etc/letsencrypt/live/${{ secrets.JOBREC_DOMAIN }}/
+                sudo install -d -m 755 "/etc/letsencrypt/live/${{ env.JOBREC_DOMAIN }}"
+                sudo install -o root -g root -m 600 /opt/jobrec/tmp/privkey.pem "/etc/letsencrypt/live/${{ env.JOBREC_DOMAIN }}/privkey.pem"
+                sudo install -o root -g root -m 644 /opt/jobrec/tmp/fullchain.pem "/etc/letsencrypt/live/${{ env.JOBREC_DOMAIN }}/fullchain.pem"
                 # frontend setup
-                sudo dnf install nodejs
+                sudo dnf -y install nodejs
                 cd /opt/jobrec/tmp
                 cp -rf frontend/ ..
                 cp -f .env ..
                 cd ../frontend/
-                npm install
-                chmod +x node_modules/.bin/vite
-                npx vite build
+                npm ci --no-audit --no-fund
+                npm run build
                 sudo chmod 755 -R /opt/jobrec
                 # enable all services
                 sudo systemctl daemon-reload
