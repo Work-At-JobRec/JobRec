@@ -25,8 +25,8 @@ Technical reference for developers working on or with JobRec. It describes `main
 | `app/test/` | pytest suite; `conftest.py` provides the `engine` fixture; `fixtures/` holds saved job-board responses |
 | `app/deploy/` | systemd units and the nginx site configuration for the AWS host |
 | `frontend/` | React single-page app built with Vite |
-| `docs/` | Plans, design document, SBOM (`docs/SBOM.json`), verification inventory and test reports |
-| `doc/` | Diátaxis documentation (this file) |
+| `docs/` | Plans, design document, verification inventory and test reports |
+| `doc/` | Diátaxis documentation (this file); the SBOM (`SBOM.json`), its Grype scan (`vulnerability-report.txt`) and review (`sbom-status.md`); threat mitigations and data flow diagram (`security.md`, `security/`) |
 | `.github/workflows/` | CI and deployment workflows |
 
 ### Backend module index (`app/jobrec/`)

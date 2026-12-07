@@ -1,9 +1,9 @@
-"""Sanity-check docs/SBOM.json: CycloneDX, every component versioned, license coverage."""
+"""Sanity-check doc/SBOM.json: CycloneDX, every component versioned, license coverage."""
 import collections
 import json
 import sys
 
-path = sys.argv[1] if len(sys.argv) > 1 else "docs/SBOM.json"
+path = sys.argv[1] if len(sys.argv) > 1 else "doc/SBOM.json"
 with open(path, encoding="utf-8") as fh:
     bom = json.load(fh)
 

@@ -5,9 +5,7 @@ import time
 from urllib.parse import urlparse
 from flask import (
     Flask,
-    flash,
     request,
-    redirect,
     render_template,
     url_for,
     jsonify,
@@ -416,15 +414,14 @@ def get_version():
 def upload_file():
     user_id = get_user_id()
     # check if the post request has the file part
+    # The frontend reads the status code; flash() would need a session secret key (#224).
     if "resume" not in request.files:
-        flash("No file part")
-        return redirect(request.url)
+        return jsonify(error="No resume file was uploaded"), 400
     file = request.files["resume"]
     # If the user does not select a file, the browser submits an
     # empty file without a filename.
     if file.filename == "":
-        flash("No selected file")
-        return redirect(request.url)
+        return jsonify(error="No resume file was uploaded"), 400
     if file and allowed_file(file.filename):
         filename = upload_filename(user_id, file.filename)
         filepath = os.path.join(app.config["UPLOAD_FOLDER"], filename)

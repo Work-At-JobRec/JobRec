@@ -1,4 +1,4 @@
-# Syft configuration for docs/SBOM.json (see .github/workflows/sbom.yml).
+# Syft configuration for doc/SBOM.json (see .github/workflows/sbom.yml).
 # The SBOM lists the packages installed for the build: the backend's Poetry
 # virtualenv (app/.venv) and the frontend's node_modules. Lockfiles are not
 # catalogued because neither poetry.lock nor package-lock.json records licenses,
