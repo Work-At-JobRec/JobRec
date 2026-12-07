@@ -32,6 +32,11 @@ jobs:
               run: |
                 echo $JOBREC_ENVARS > env.json
                 python app/helpers/json_to_env.py env.json .env
+            - name: build frontend
+              run: |
+                  cd frontend
+                  npm install
+                  npm run build
             - name: Copy Files to Lightsail
               env:
                 PEM_KEY: ${{ secrets.LIGHTSAIL_PEM_KEY }}
@@ -81,11 +86,11 @@ jobs:
                 sudo dnf install nodejs
                 cd /opt/jobrec/tmp
                 cp -rf frontend/ ..
-                cp -f .env ..
-                cd ../frontend/
-                npm install
-                chmod +x node_modules/.bin/vite
-                npx vite build
+                # cp -f .env ..
+                # cd ../frontend/
+                # npm install
+                # chmod +x node_modules/.bin/vite
+                # npx vite build
                 sudo chmod 755 -R /opt/jobrec
                 # enable all services
                 sudo systemctl daemon-reload
