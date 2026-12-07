@@ -1,9 +1,12 @@
 [project]
 name = "jobrec"
-version = "0.6.0"
+version = "0.9.0"
 description = "The applicant-focused job platform you didn't know you needed"
 authors = [
-    {name = "Silicasandwhich",email = "43558271+silica-dev@users.noreply.github.com"}
+    {name = "Silicasandwhich",email = "43558271+silica-dev@users.noreply.github.com"},
+    {name = "pranavputta22",email = "pranavputta100@gmail.com"},
+    {name = "sharvari-deshp",email = "sharvari1.deshpande@gmail.com"},
+    {name = "Mizzmox",email = "45466576+Mizzmox@users.noreply.github.com"}
 ]
 requires-python = "<4.0,>=3.11"
 dependencies = [
