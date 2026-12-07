@@ -1,7 +1,7 @@
 name: Deploy to AWS
 on:
     push:
-        branches: ["main", "250-frontend-build"]
+        branches: ["main"]
 
 permissions:
     contents: read
