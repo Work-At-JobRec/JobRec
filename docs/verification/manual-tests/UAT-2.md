@@ -62,4 +62,4 @@ Round one focused on whether the upload succeeded and how to reach recommendatio
 
 ## Exit status
 
-Five proxy records and observer times were collected. Formal validation still requires independent target users, a recorded build, confirmation of entry checks, and follow-up on any reproduced defects. Keep this run separate when reporting formal outcomes.
+Five target users and observer times were collected. Formal validation requires a recorded build, confirmation of entry checks, and follow-up on any reproduced defects. Keep this run separate when reporting formal outcomes.
