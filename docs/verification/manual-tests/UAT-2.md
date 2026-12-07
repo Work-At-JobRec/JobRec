@@ -53,15 +53,21 @@ Across 15 decisions, 11 met both requirements, 3 failed a limit and 1 was unclea
 | Hard eligibility limits and ambiguous skill gaps | Medium, pending reproduction | [#253](https://github.com/Work-At-JobRec/JobRec/issues/253) · Check experience limits and graduation dates against live postings. Separate mandatory from preferred skills and verify contextual matches. |
 | Compatibility score needs explanation | Needs a concrete example | [#197](https://github.com/Work-At-JobRec/JobRec/issues/197) · Collect a specific mismatch and compare the displayed score with the requirements. |
 | Profile failed to populate during separate deployment testing | High | [#230](https://github.com/Work-At-JobRec/JobRec/issues/230) · Verify persistence after refresh on the corrected deployment. Do not count this as a proxy survey failure. |
-| Job type, location and visa sponsorship limits not shown or filtered | Medium | [#A](https://github.com/Work-At-JobRec/JobRec/issues/A) · Show job type, country and sponsorship on job cards and let users filter on them. |
-| Top recommendations concentrated on one employer (Stripe for 2 of 5) | Medium | [#B](https://github.com/Work-At-JobRec/JobRec/issues/B) · Limit same-company results in the top recommendations. |
-| Extracted skills list too long | Low | [#C](https://github.com/Work-At-JobRec/JobRec/issues/C) · Merge near-duplicate skills on the profile. |
+| Job type, location and visa sponsorship limits not shown or filtered | Medium | [#258](https://github.com/Work-At-JobRec/JobRec/issues/258) · Show job type, country and sponsorship on job cards and let users filter on them. |
+| Top recommendations concentrated on one employer (Stripe for 2 of 5) | Medium | [#259](https://github.com/Work-At-JobRec/JobRec/issues/259) · Limit same-company results in the top recommendations. |
+| Extracted skills list too long | Low | [#260](https://github.com/Work-At-JobRec/JobRec/issues/260) · Merge near-duplicate skills on the profile. |
 
 ## Individual contribution and reflection · Luke McCartney
 
 I revised the survey to capture normal search terms before showing recommendations. I separated eligibility from shortlisting so the team could see when a job met the stated criteria but still fell off the list. I compiled the observer times and survey decisions and used the examples to prioritize follow-up checks.
 
 Round one focused on whether the upload succeeded and how to reach recommendations. Round two exposed a more specific question: can someone explain why a suggested job fits? The finance example surfaced a new job title, but the explanation did not identify a skill that justified it. For the next run, ask for the exact skill and posting requirement together, then confirm each with real job seekers using their own resumes.
+
+## Individual contribution and Reflection · Sharvari Deshpande
+
+I turned the UAT #2 survey results into tracked work the team can act on before the final demo. I grouped the 15 job decisions by why participants kept or rejected each listing, which surfaced three problems not yet tracked: firm limits like job type, location and visa sponsorship (#258), top recommendations coming from a single employer for 2 of 5 participants (#259), and an overly long extracted skills list (#260). Each issue cites the participants and survey evidence, proposes a fix, links related work (#253, #197, #170), and has an owner and a Dec 12 due date. I added all three to this report's findings table, so every UAT #2 finding now has an issue tracking it.
+
+Round one exposed workflow problems: users could not tell whether their resume uploaded, wanted location search, and found required skills too low on a listing. In round two all five participants finished unassisted in under two minutes, and those outside computing (medicine, business, mechanical engineering) still got relevant jobs, so the workflow and broader job data held up. The new problems are about recommendation quality: jobs that fail a firm limit like experience, graduation date or visa sponsorship, skill gaps that mix required and preferred skills, and a top list dominated by one employer. Before the final demo we will work #253, #258 and #259 first, since they decide whether a recommended job is one the user can actually apply to.
 
 ## Exit status
 
