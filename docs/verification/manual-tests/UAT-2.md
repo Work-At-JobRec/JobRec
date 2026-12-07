@@ -53,6 +53,9 @@ Across 15 decisions, 11 met both requirements, 3 failed a limit and 1 was unclea
 | Hard eligibility limits and ambiguous skill gaps | Medium, pending reproduction | [#253](https://github.com/Work-At-JobRec/JobRec/issues/253) · Check experience limits and graduation dates against live postings. Separate mandatory from preferred skills and verify contextual matches. |
 | Compatibility score needs explanation | Needs a concrete example | [#197](https://github.com/Work-At-JobRec/JobRec/issues/197) · Collect a specific mismatch and compare the displayed score with the requirements. |
 | Profile failed to populate during separate deployment testing | High | [#230](https://github.com/Work-At-JobRec/JobRec/issues/230) · Verify persistence after refresh on the corrected deployment. Do not count this as a proxy survey failure. |
+| Job type, location and visa sponsorship limits not shown or filtered | Medium | [#A](https://github.com/Work-At-JobRec/JobRec/issues/A) · Show job type, country and sponsorship on job cards and let users filter on them. |
+| Top recommendations concentrated on one employer (Stripe for 2 of 5) | Medium | [#B](https://github.com/Work-At-JobRec/JobRec/issues/B) · Limit same-company results in the top recommendations. |
+| Extracted skills list too long | Low | [#C](https://github.com/Work-At-JobRec/JobRec/issues/C) · Merge near-duplicate skills on the profile. |
 
 ## Individual contribution and reflection · Luke McCartney
 
