@@ -2,14 +2,16 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "./Navbar.jsx";
 import JobCard from "./JobCard.jsx";
-import { fetchSavedJobs } from "../api/savedJobs.js";
+import { fetchSavedJobs, setSaved } from "../api/savedJobs.js";
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser.ts";
 
 // A page listing one of the user's saved job lists ("bookmarks" or "applied"),
-// with the same cards as the Jobs page.
-export default function SavedJobsPage({ list, title, emptyMessage }) {
+// with the same cards as the Jobs page. With `removable`, each card has a Remove button
+// that takes the job off the list.
+export default function SavedJobsPage({ list, title, emptyMessage, removable = false }) {
   const [jobs, setJobs] = useState(null);
   const [error, setError] = useState(null);
+  const [removeError, setRemoveError] = useState(null);
   const { getAccessTokenSilently, isAuthenticated, isLoading } = useAuthenticatedUser();
 
   useEffect(() => {
@@ -27,6 +29,17 @@ export default function SavedJobsPage({ list, title, emptyMessage }) {
         setError("Couldn't load your jobs. Is the backend running?");
       });
   }, [list, isLoading, isAuthenticated, getAccessTokenSilently]);
+
+  const remove = async (job) => {
+    setRemoveError(null);
+    try {
+      await setSaved(list, job.id, false, await getAccessTokenSilently());
+      setJobs((current) => current.filter((j) => j.id !== job.id));
+    } catch (err) {
+      console.error(err);
+      setRemoveError(`Couldn't remove ${job.title}. Try again.`);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -48,9 +61,28 @@ export default function SavedJobsPage({ list, title, emptyMessage }) {
               </Link>
             </div>
           )}
-          {jobs?.map((job) => (
-            <JobCard key={job.id} job={job} />
-          ))}
+          {removeError && (
+            <p role="alert" className="m-0 text-xl text-[#C0504D]">
+              {removeError}
+            </p>
+          )}
+          {jobs?.map((job) =>
+            removable ? (
+              <div key={job.id} className="flex flex-col gap-2">
+                <JobCard job={job} />
+                <button
+                  type="button"
+                  onClick={() => remove(job)}
+                  aria-label={`Remove ${job.title} from this list`}
+                  className="self-end bg-black hover:bg-[#E066A3] text-white text-xl font-bold rounded-full px-8 py-1.5 transition-colors"
+                >
+                  Remove
+                </button>
+              </div>
+            ) : (
+              <JobCard key={job.id} job={job} />
+            )
+          )}
         </div>
       </main>
     </div>

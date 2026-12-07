@@ -29,19 +29,13 @@ import uuid
 from pypdf import PdfReader
 from docx import Document
 from dotenv import load_dotenv
-from jobrec.jobs import get_jobs, get_job
 from jobrec.saved_jobs import (
     LISTS,
     get_saved_jobs,
     is_saved,
+    migrate_bookmarks,
     save_job,
     unsave_job,
-)
-from jobrec.bookmarks import (
-    add_bookmark,
-    get_bookmarked_jobs,
-    is_bookmarked,
-    remove_bookmark,
 )
 from jobrec.jobs import MAX_JOB_RESULTS, MAX_PAGE_SIZE, get_jobs, get_job
 from jobrec.auth import require_auth, get_user_id
@@ -71,6 +65,7 @@ mock_userid: str = "test|mockuser1"
 
 engine = create_engine(env.get("DATABASE_URL", "sqlite+pysqlite:///user_skills.db"))
 ensure_job_listing_schema(engine)
+migrate_bookmarks(engine)
 
 # Development only: clear user data whenever app starts
 if env.get("DEV") is not None:

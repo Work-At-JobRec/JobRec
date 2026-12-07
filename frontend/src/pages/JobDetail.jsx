@@ -109,11 +109,42 @@ export default function JobDetail() {
     fetchJob_wrapper();
   }, [id, isLoading, isAuthenticated]);
 
-  // Apply Now opens the posting in a new tab; also add the job to the user's Applied Jobs.
-  const markApplied = () => {
-    getAccessTokenSilently()
-      .then((token) => setSaved("applied", job.id, true, token))
-      .catch((err) => console.error("Couldn't add the job to Applied Jobs", err));
+  // Apply Now opens the posting in a new tab. Opening it doesn't mean the user applied,
+  // so when they come back to this tab we ask, and only then add it to Applied Jobs.
+  const [openedPosting, setOpenedPosting] = useState(false);
+  const [askApplied, setAskApplied] = useState(false);
+  const [appliedError, setAppliedError] = useState(null);
+
+  useEffect(() => {
+    if (!openedPosting) return;
+    const onReturn = () => {
+      if (document.visibilityState === "visible") {
+        setOpenedPosting(false);
+        setAskApplied(true);
+      }
+    };
+    document.addEventListener("visibilitychange", onReturn);
+    return () => document.removeEventListener("visibilitychange", onReturn);
+  }, [openedPosting]);
+
+  useEffect(() => {
+    setOpenedPosting(false);
+    setAskApplied(false);
+    setAppliedError(null);
+  }, [id]);
+
+  const answerApplied = async (applied) => {
+    setAppliedError(null);
+    if (applied) {
+      try {
+        await setSaved("applied", job.id, true, await getAccessTokenSilently());
+      } catch (err) {
+        console.error(err);
+        setAppliedError("Couldn't add the job to Applied Jobs. Try again.");
+        return;
+      }
+    }
+    setAskApplied(false);
   };
 
   return (
@@ -211,12 +242,39 @@ export default function JobDetail() {
                   href={job.applicationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={markApplied}
+                  onClick={() => setOpenedPosting(true)}
                   className="bg-[#E066A3] hover:bg-[#d4508f] text-white text-[28px] font-bold rounded-3xl px-20 py-4 transition-colors no-underline"
                 >
                   Apply Now
                 </a>
               </div>
+
+              {askApplied && (
+                <div role="status" className="flex flex-col items-center gap-4 mt-8 text-2xl">
+                  <p className="m-0 font-bold">Did you apply to this job?</p>
+                  <div className="flex gap-4">
+                    <button
+                      type="button"
+                      onClick={() => answerApplied(true)}
+                      className="bg-[#E066A3] hover:bg-[#d4508f] text-white font-bold rounded-full px-10 py-2 transition-colors"
+                    >
+                      Yes, add to Applied Jobs
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => answerApplied(false)}
+                      className="bg-black hover:bg-[#E066A3] text-white font-bold rounded-full px-10 py-2 transition-colors"
+                    >
+                      Not yet
+                    </button>
+                  </div>
+                  {appliedError && (
+                    <p role="alert" className="m-0 text-base text-[#C0504D]">
+                      {appliedError}
+                    </p>
+                  )}
+                </div>
+              )}
             </section>
           </article>
         )}

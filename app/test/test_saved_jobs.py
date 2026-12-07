@@ -143,3 +143,31 @@ def test_bookmarks_and_applied_jobs_are_separate(client):
 
 def test_other_list_names_are_not_found(client):
     assert client.get("/api/favorites", headers=HEADERS).status_code == 404
+
+
+def test_bookmarks_from_the_old_table_carry_over(client, engine):
+    # Databases deployed before saved_jobs kept bookmarks in their own table.
+    from sqlalchemy import inspect, text
+
+    with engine.begin() as connection:
+        connection.execute(
+            text("CREATE TABLE bookmarks (user_id VARCHAR(255), job_id VARCHAR(512), created_at TIMESTAMP)")
+        )
+        connection.execute(
+            text(
+                "INSERT INTO bookmarks VALUES "
+                "('test|test-token', 'test-swe', '2026-01-01 00:00:00'), "
+                "('test|test-token', 'test-ds', '2026-02-01 00:00:00')"
+            )
+        )
+
+    jobrec.saved_jobs.migrate_bookmarks(engine)
+
+    assert titles(client.get("/api/bookmarks", headers=HEADERS)) == ["Data Scientist", "Software Engineer"]
+    assert titles(client.get("/api/applied", headers=HEADERS)) == []
+    assert not inspect(engine).has_table("bookmarks")
+
+    # A bookmark removed after the move stays removed on the next startup.
+    client.delete("/api/bookmarks/test-ds", headers=HEADERS)
+    jobrec.saved_jobs.migrate_bookmarks(engine)
+    assert titles(client.get("/api/bookmarks", headers=HEADERS)) == ["Software Engineer"]

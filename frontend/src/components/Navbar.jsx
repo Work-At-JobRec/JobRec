@@ -24,7 +24,7 @@ export default function Navbar() {
     <header
       className={`bg-black text-white grid ${
         isAuthenticated
-          ? "grid-cols-[1.5fr_1fr_1fr_1fr_1fr]"
+          ? "grid-cols-[1.5fr_1fr_1fr_1fr_1fr_1fr_1fr]"
           : "grid-cols-[1.5fr_1fr_1fr_1fr]"
       } items-center py-2.5 px-[18px] min-h-[58px] w-full`}
     >
@@ -46,6 +46,14 @@ export default function Navbar() {
       {!isLoading && (
         isAuthenticated ? (
           <>
+            <NavLink to="/bookmarks" className={navLinkClass}>
+              Bookmarks
+            </NavLink>
+
+            <NavLink to="/applied" className={navLinkClass}>
+              Applied
+            </NavLink>
+
             <NavLink to="/profile" className={navLinkClass}>
               Profile
             </NavLink>
