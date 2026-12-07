@@ -218,7 +218,8 @@ def test_txt_upload_is_rejected(tmp_path):
         headers=fake_headers,
     )
 
-    assert not (tmp_path / "resume.txt").exists()
+    assert response.status_code == 400
+    assert not list(tmp_path.iterdir())
 
 
 # Tests if a dummy png resume is rejected
@@ -239,7 +240,8 @@ def test_png_upload_is_rejected(tmp_path):
         headers=fake_headers,
     )
 
-    assert not (tmp_path / "resume.png").exists()
+    assert response.status_code == 400
+    assert not list(tmp_path.iterdir())
 
 
 # Tests if extracted skills are displayed on the user profile
@@ -441,11 +443,16 @@ def test_two_users_uploading_the_same_filename_get_separate_files(tmp_path):
         "jobrec.auth.api_client.verify_access_token", new=mock_verify_access_token
     ):
         with patch("jobrec.app.get_user_id", return_value="auth0|alice"):
-            first, _ = post_resume(client, "resume.pdf")
+            first, alice_thread = post_resume(client, "resume.pdf")
         with patch("jobrec.app.get_user_id", return_value="auth0|bob"):
-            second, _ = post_resume(client, "resume.pdf")
+            second, bob_thread = post_resume(client, "resume.pdf")
 
     assert first.status_code == 200 and second.status_code == 200
+    for owner, worker in [("auth0|alice", alice_thread), ("auth0|bob", bob_thread)]:
+        worker.return_value.start.assert_called_once_with()
+        assigned_user, _, path = worker.call_args.kwargs["args"]
+        assert assigned_user == owner
+        assert os.path.isfile(path)
     saved = sorted(p.name for p in tmp_path.iterdir())
     assert len(saved) == 2
     assert "resume.pdf" not in saved
