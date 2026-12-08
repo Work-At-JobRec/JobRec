@@ -86,6 +86,8 @@ Round one focused on whether the upload succeeded and how to reach recommendatio
 
 ## Individual contribution and reflection · Sharvari Deshpande
 
+I documented the UAT #2 results in this report, adding the participant table with a one-sentence justification for each participant, the link to the survey responses, and direct participant quotes so the findings are backed by evidence. I then turned the participants' feedback into three tracked GitHub issues: [#258](https://github.com/Work-At-JobRec/JobRec/issues/258) (recommendations ignore job type, location and visa sponsorship limits, from Jing's and Jack's rejected jobs), [#259](https://github.com/Work-At-JobRec/JobRec/issues/259) (top recommendations all come from one company, from Arjun's all-Stripe results) and [#260](https://github.com/Work-At-JobRec/JobRec/issues/260) (the extracted skills list should be more concise, from Jing's survey answer). This gave the team a concrete fix for each problem participants raised before the final demo. I also added the follow-up rows to the Findings table, linking each UAT finding to the action the team will take.
+
 My addition regarding this reflection is mostly about range. Testing with students in medicine, business and mechanical engineering showed that JobRec's skill extraction works outside software (15/15 priority skills captured). The weak points were eligibility and explanation, not usability. Before the final demo, we will filter or down-rank jobs that break a user's stated limits (years of experience, degree, graduation date), split required from preferred skills, and show the matching resume skill on each recommendation.
 
 ## Exit status
