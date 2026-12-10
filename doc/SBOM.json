@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:952c9451-cad2-4701-99b1-de49ae807f8a",
+  "serialNumber": "urn:uuid:bb9e010a-38b3-4e6c-8259-1ddb820ccfd7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-08T04:27:46Z",
+    "timestamp": "2026-12-10T23:12:24Z",
     "tools": {
       "components": [
         {
@@ -3156,7 +3156,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/ada-url@1.32.0?package-id=bc06e3d253f01de8",
+      "bom-ref": "pkg:pypi/ada-url@1.32.0?package-id=63aee5087d9e5b9c",
       "type": "library",
       "author": "Bo Bayles <bo@bbayles.com>",
       "name": "ada-url",
@@ -3390,7 +3390,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/annotated-types@0.8.0?package-id=9c986ae706e6f0e0",
+      "bom-ref": "pkg:pypi/annotated-types@0.8.0?package-id=6fb0e82ebe9fe698",
       "type": "library",
       "author": "Adrian Garcia Badaracco <1755071+adriangb@users.noreply.github.com>, Samuel Colvin <s@muelcolvin.com>, Zac Hatfield-Dodds <zac@zhd.dev>",
       "name": "annotated-types",
@@ -3697,7 +3697,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/anyio@4.15.1?package-id=9d317dea03d42304",
+      "bom-ref": "pkg:pypi/anyio@4.15.1?package-id=1acbe5781e2d1391",
       "type": "library",
       "author": "Alex Gr\u00f6nholm <alex.gronholm@nextday.fi>",
       "name": "anyio",
@@ -3875,7 +3875,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/asgiref@3.12.1?package-id=a4e983e7580c322f",
+      "bom-ref": "pkg:pypi/asgiref@3.12.1?package-id=ac8c83141531fb60",
       "type": "library",
       "author": "Django Software Foundation <foundation@djangoproject.com>",
       "name": "asgiref",
@@ -4037,7 +4037,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/auth0-api-python@1.0.0b10?package-id=45aecc0d6cf5de37",
+      "bom-ref": "pkg:pypi/auth0-api-python@1.0.0b10?package-id=774bc58c57a040cb",
       "type": "library",
       "author": "Auth0 <support@auth0.com>",
       "name": "auth0-api-python",
@@ -4347,7 +4347,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/authlib@1.9.11?package-id=09277ccfafe7da65",
+      "bom-ref": "pkg:pypi/authlib@1.9.11?package-id=43ecb79e4649b8b6",
       "type": "library",
       "author": "Hsiaoming Yang <me@lepture.com>",
       "name": "authlib",
@@ -4663,7 +4663,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/blinker@1.9.0?package-id=da9d2802ce56a425",
+      "bom-ref": "pkg:pypi/blinker@1.9.0?package-id=9b76eb1f7b7869d5",
       "type": "library",
       "author": "Jason Kirtland",
       "name": "blinker",
@@ -5084,7 +5084,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/certifi@2026.11.20?package-id=a34fde46b333d220",
+      "bom-ref": "pkg:pypi/certifi@2026.11.20?package-id=e1bbe7f50c0fe763",
       "type": "library",
       "author": "Kenneth Reitz <me@kennethreitz.com>",
       "name": "certifi",
@@ -5130,7 +5130,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/cffi@2.1.1?package-id=17b150c1183e3a68",
+      "bom-ref": "pkg:pypi/cffi@2.1.1?package-id=343a84e933e71413",
       "type": "library",
       "author": "Armin Rigo, Maciej Fijalkowski",
       "name": "cffi",
@@ -5256,7 +5256,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/charset-normalizer@3.5.2?package-id=3f0b67640f6f3bf1",
+      "bom-ref": "pkg:pypi/charset-normalizer@3.5.2?package-id=9b4fc8db6b8fea61",
       "type": "library",
       "author": "\"Ahmed R. TAHRI\" <tahri.ahmed@proton.me>",
       "name": "charset-normalizer",
@@ -5543,7 +5543,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/click@8.5.0?package-id=2ee9ab83a36ede30",
+      "bom-ref": "pkg:pypi/click@8.5.0?package-id=cecb4d89678041a8",
       "type": "library",
       "name": "click",
       "version": "8.5.0",
@@ -5809,7 +5809,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/cryptography@50.0.2?package-id=b470f20f77e59bff",
+      "bom-ref": "pkg:pypi/cryptography@50.0.2?package-id=56d86f834a9f76d4",
       "type": "library",
       "author": "The Python Cryptographic Authority and individual contributors <cryptography-dev@python.org>",
       "name": "cryptography",
@@ -5990,7 +5990,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/dotenv@0.9.9?package-id=bf4aed4a5f368993",
+      "bom-ref": "pkg:pypi/dotenv@0.9.9?package-id=31d0a9741ca2656b",
       "type": "library",
       "author": "Pedro Bur\u00f3n <pedroburonv@gmail.com>",
       "name": "dotenv",
@@ -6774,7 +6774,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/flask@3.1.3?package-id=7c990cd0fb8ac181",
+      "bom-ref": "pkg:pypi/flask@3.1.3?package-id=bbde72a1b7182f63",
       "type": "library",
       "name": "flask",
       "version": "3.1.3",
@@ -7155,7 +7155,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/h11@0.16.0?package-id=96f51310486ea6ee",
+      "bom-ref": "pkg:pypi/h11@0.16.0?package-id=c6187121244cda93",
       "type": "library",
       "author": "Nathaniel J. Smith <njs@pobox.com>",
       "name": "h11",
@@ -7370,7 +7370,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/httpcore@1.0.9?package-id=df6cf35bd5df9fd6",
+      "bom-ref": "pkg:pypi/httpcore@1.0.9?package-id=6bcb216f78692d05",
       "type": "library",
       "author": "Tom Christie <tom@tomchristie.com>",
       "name": "httpcore",
@@ -7504,7 +7504,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/httpcore2@2.13.1?package-id=81ee414f188ba55f",
+      "bom-ref": "pkg:pypi/httpcore2@2.13.1?package-id=4995c2f031384a49",
       "type": "library",
       "author": "Tom Christie <tom@tomchristie.com>",
       "name": "httpcore2",
@@ -7638,7 +7638,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/httpx@0.28.1?package-id=97c80dd440712a7e",
+      "bom-ref": "pkg:pypi/httpx@0.28.1?package-id=220e522c03484d28",
       "type": "library",
       "author": "Tom Christie <tom@tomchristie.com>",
       "name": "httpx",
@@ -7680,7 +7680,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/httpx2@2.13.1?package-id=583bb216b4ba513d",
+      "bom-ref": "pkg:pypi/httpx2@2.13.1?package-id=4a5ca85e609ea0dd",
       "type": "library",
       "author": "Tom Christie <tom@tomchristie.com>",
       "name": "httpx2",
@@ -7814,7 +7814,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/idna@3.20?package-id=94a80261b4881393",
+      "bom-ref": "pkg:pypi/idna@3.20?package-id=078c50c234979333",
       "type": "library",
       "author": "Kim Davies <kim+pypi@gumleaf.org>",
       "name": "idna",
@@ -8243,7 +8243,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/itsdangerous@2.2.0?package-id=2213593047384c43",
+      "bom-ref": "pkg:pypi/itsdangerous@2.2.0?package-id=f83205337281fb94",
       "type": "library",
       "name": "itsdangerous",
       "version": "2.2.0",
@@ -8328,7 +8328,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/jinja2@3.1.6?package-id=5ccaa4e5d51b4704",
+      "bom-ref": "pkg:pypi/jinja2@3.1.6?package-id=ceec97050797aade",
       "type": "library",
       "name": "jinja2",
       "version": "3.1.6",
@@ -8413,7 +8413,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/jiter@0.17.0?package-id=b86a6ddaa46ff599",
+      "bom-ref": "pkg:pypi/jiter@0.17.0?package-id=38fd227e0957d747",
       "type": "library",
       "author": "Samuel Colvin <s@muelcolvin.com>",
       "name": "jiter",
@@ -8630,7 +8630,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/joserfc@1.8.0?package-id=df303ec4fb02244f",
+      "bom-ref": "pkg:pypi/joserfc@1.8.0?package-id=764865a52ecb6a6d",
       "type": "library",
       "author": "Hsiaoming Yang <me@lepture.com>",
       "name": "joserfc",
@@ -9238,7 +9238,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/lxml@6.1.3?package-id=d5a0b0c9099c512e",
+      "bom-ref": "pkg:pypi/lxml@6.1.3?package-id=944acddf85990ab8",
       "type": "library",
       "author": "lxml dev team <lxml@lxml.de>",
       "name": "lxml",
@@ -9284,7 +9284,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/markupsafe@3.0.4?package-id=87fe34b49b387107",
+      "bom-ref": "pkg:pypi/markupsafe@3.0.4?package-id=da8656cadae5dc7d",
       "type": "library",
       "name": "markupsafe",
       "version": "3.0.4",
@@ -9914,7 +9914,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/openai@3.26.0?package-id=73b030cdcf93d199",
+      "bom-ref": "pkg:pypi/openai@3.26.0?package-id=c12aef7a39956ee6",
       "type": "library",
       "author": "OpenAI <support@openai.com>",
       "name": "openai",
@@ -11024,7 +11024,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/psycopg@3.3.6?package-id=a28bca5333139c82",
+      "bom-ref": "pkg:pypi/psycopg@3.3.6?package-id=2187c1fb848aa1e9",
       "type": "library",
       "author": "Daniele Varrazzo <daniele.varrazzo@gmail.com>",
       "name": "psycopg",
@@ -11162,7 +11162,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/psycopg-binary@3.3.6?package-id=4c1e494d7fdf98be",
+      "bom-ref": "pkg:pypi/psycopg-binary@3.3.6?package-id=50a931c5bc898aa4",
       "type": "library",
       "author": "Daniele Varrazzo <daniele.varrazzo@gmail.com>",
       "name": "psycopg-binary",
@@ -11396,7 +11396,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/psycopg-pool@3.3.3?package-id=1260cf214190a855",
+      "bom-ref": "pkg:pypi/psycopg-pool@3.3.3?package-id=d0c7c445b494cda4",
       "type": "library",
       "author": "Daniele Varrazzo <daniele.varrazzo@gmail.com>",
       "name": "psycopg-pool",
@@ -11630,7 +11630,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/pycparser@3.0?package-id=6724c0520d57c1a9",
+      "bom-ref": "pkg:pypi/pycparser@3.0?package-id=fe55fae3b42196ee",
       "type": "library",
       "author": "Eli Bendersky <eliben@gmail.com>",
       "name": "pycparser",
@@ -11768,7 +11768,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/pydantic@2.13.5?package-id=b7d1d26a14d3dfbb",
+      "bom-ref": "pkg:pypi/pydantic@2.13.5?package-id=3dad693968aace72",
       "type": "library",
       "author": "Samuel Colvin <s@muelcolvin.com>, Eric Jolibois <em.jolibois@gmail.com>, Hasan Ramezani <hasan.r67@gmail.com>, Adrian Garcia Badaracco <1755071+adriangb@users.noreply.github.com>, Terrence Dorsey <terry@pydantic.dev>, David Montague <david@pydantic.dev>, Serge Matveenko <lig@countzero.co>, Marcelo Trylesinski <marcelotryle@gmail.com>, Sydney Runkle <sydneymarierunkle@gmail.com>, David Hewitt <mail@davidhewitt.dev>, Alex Hall <alex.mojaki@gmail.com>, Victorien Plot <contact@vctrn.dev>",
       "name": "pydantic",
@@ -11902,7 +11902,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/pydantic-core@2.46.5?package-id=1aa9ef7765a32358",
+      "bom-ref": "pkg:pypi/pydantic-core@2.46.5?package-id=93205c37ccf3b994",
       "type": "library",
       "author": "Samuel Colvin <s@muelcolvin.com>, Adrian Garcia Badaracco <1755071+adriangb@users.noreply.github.com>, David Montague <david@pydantic.dev>, David Hewitt <mail@davidhewitt.dev>, Sydney Runkle <sydneymarierunkle@gmail.com>, Victorien Plot <contact@vctrn.dev>",
       "name": "pydantic-core",
@@ -12132,7 +12132,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/pypdf@6.21.4?package-id=2ddea76b31be9217",
+      "bom-ref": "pkg:pypi/pypdf@6.21.4?package-id=e0681f1a2ea92d71",
       "type": "library",
       "author": "Mathieu Fenniak <biziqe@mathieu.fenniak.net>",
       "name": "pypdf",
@@ -12174,7 +12174,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/python-docx@1.2.0?package-id=c9d7edf22954aa6b",
+      "bom-ref": "pkg:pypi/python-docx@1.2.0?package-id=6d35e8c16805fdd9",
       "type": "library",
       "author": "Steve Canny <stcanny@gmail.com>",
       "name": "python-docx",
@@ -12272,7 +12272,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/python-dotenv@1.2.4?package-id=a418829465aace68",
+      "bom-ref": "pkg:pypi/python-dotenv@1.2.4?package-id=6a9fee7fb19cc601",
       "type": "library",
       "author": "Saurabh Kumar <me+github@saurabh-kumar.com>",
       "name": "python-dotenv",
@@ -12863,7 +12863,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/requests@2.34.2?package-id=c962a3fc88a8c6fa",
+      "bom-ref": "pkg:pypi/requests@2.34.2?package-id=37366a828744abac",
       "type": "library",
       "author": "Kenneth Reitz <me@kennethreitz.org>",
       "name": "requests",
@@ -13364,7 +13364,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/sniffio@1.3.1?package-id=b799c66a3885e9a4",
+      "bom-ref": "pkg:pypi/sniffio@1.3.1?package-id=f6530470c0b7538f",
       "type": "library",
       "author": "\"Nathaniel J. Smith\" <njs@pobox.com>",
       "name": "sniffio",
@@ -13589,7 +13589,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/sqlalchemy@2.1.4?package-id=4e17c8b020010bd5",
+      "bom-ref": "pkg:pypi/sqlalchemy@2.1.4?package-id=3cfeb4785fb46d34",
       "type": "library",
       "author": "Mike Bayer <mike_mp@zzzcomputing.com>",
       "name": "sqlalchemy",
@@ -14173,7 +14173,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/truststore@0.10.4?package-id=f9405c8f6a638520",
+      "bom-ref": "pkg:pypi/truststore@0.10.4?package-id=031a0db79c149992",
       "type": "library",
       "author": "Seth Michael Larson <sethmichaellarson@gmail.com>, David Glick <david@glicksoftware.com>",
       "name": "truststore",
@@ -14396,7 +14396,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/typing-extensions@4.16.0?package-id=6e0e0008f461671c",
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0?package-id=656fa29625b23e46",
       "type": "library",
       "author": "\"Guido van Rossum, Jukka Lehtosalo, \u0141ukasz Langa, Michael Lee\" <levkivskyi@gmail.com>",
       "name": "typing-extensions",
@@ -14562,7 +14562,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/typing-inspection@0.4.4?package-id=a495c4f68fc8451d",
+      "bom-ref": "pkg:pypi/typing-inspection@0.4.4?package-id=b694f1cd1cef75b1",
       "type": "library",
       "author": "Victorien Plot <contact@vctrn.dev>",
       "name": "typing-inspection",
@@ -14867,7 +14867,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/urllib3@2.8.0?package-id=fc165bd7e1d06bca",
+      "bom-ref": "pkg:pypi/urllib3@2.8.0?package-id=4ba976e0efedbd3b",
       "type": "library",
       "author": "Andrey Petrov <andrey.petrov@shazow.net>",
       "name": "urllib3",
@@ -14986,7 +14986,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/uwsgi@2.0.31?package-id=582dcd43022d6865",
+      "bom-ref": "pkg:pypi/uwsgi@2.0.31?package-id=f09e6c08ce898295",
       "type": "library",
       "author": "Unbit <info@unbit.it>",
       "name": "uwsgi",
@@ -15197,7 +15197,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/werkzeug@3.1.9?package-id=ad8db71c3f5fd471",
+      "bom-ref": "pkg:pypi/werkzeug@3.1.9?package-id=9f97113b77fca4fc",
       "type": "library",
       "name": "werkzeug",
       "version": "3.1.9",
@@ -15329,211 +15329,211 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:pypi/ada-url@1.32.0?package-id=bc06e3d253f01de8",
+      "ref": "pkg:pypi/ada-url@1.32.0?package-id=63aee5087d9e5b9c",
       "dependsOn": [
-        "pkg:pypi/cffi@2.1.1?package-id=17b150c1183e3a68"
+        "pkg:pypi/cffi@2.1.1?package-id=343a84e933e71413"
       ]
     },
     {
-      "ref": "pkg:pypi/anyio@4.15.1?package-id=9d317dea03d42304",
+      "ref": "pkg:pypi/anyio@4.15.1?package-id=1acbe5781e2d1391",
       "dependsOn": [
-        "pkg:pypi/idna@3.20?package-id=94a80261b4881393",
-        "pkg:pypi/typing-extensions@4.16.0?package-id=6e0e0008f461671c"
+        "pkg:pypi/idna@3.20?package-id=078c50c234979333",
+        "pkg:pypi/typing-extensions@4.16.0?package-id=656fa29625b23e46"
       ]
     },
     {
-      "ref": "pkg:pypi/asgiref@3.12.1?package-id=a4e983e7580c322f",
+      "ref": "pkg:pypi/asgiref@3.12.1?package-id=ac8c83141531fb60",
       "dependsOn": [
-        "pkg:pypi/typing-extensions@4.16.0?package-id=6e0e0008f461671c"
+        "pkg:pypi/typing-extensions@4.16.0?package-id=656fa29625b23e46"
       ]
     },
     {
-      "ref": "pkg:pypi/auth0-api-python@1.0.0b10?package-id=45aecc0d6cf5de37",
+      "ref": "pkg:pypi/auth0-api-python@1.0.0b10?package-id=774bc58c57a040cb",
       "dependsOn": [
-        "pkg:pypi/ada-url@1.32.0?package-id=bc06e3d253f01de8",
-        "pkg:pypi/authlib@1.9.11?package-id=09277ccfafe7da65",
-        "pkg:pypi/httpx@0.28.1?package-id=97c80dd440712a7e",
-        "pkg:pypi/requests@2.34.2?package-id=c962a3fc88a8c6fa"
+        "pkg:pypi/ada-url@1.32.0?package-id=63aee5087d9e5b9c",
+        "pkg:pypi/authlib@1.9.11?package-id=43ecb79e4649b8b6",
+        "pkg:pypi/httpx@0.28.1?package-id=220e522c03484d28",
+        "pkg:pypi/requests@2.34.2?package-id=37366a828744abac"
       ]
     },
     {
-      "ref": "pkg:pypi/authlib@1.9.11?package-id=09277ccfafe7da65",
+      "ref": "pkg:pypi/authlib@1.9.11?package-id=43ecb79e4649b8b6",
       "dependsOn": [
-        "pkg:pypi/cryptography@50.0.2?package-id=b470f20f77e59bff",
-        "pkg:pypi/joserfc@1.8.0?package-id=df303ec4fb02244f"
+        "pkg:pypi/cryptography@50.0.2?package-id=56d86f834a9f76d4",
+        "pkg:pypi/joserfc@1.8.0?package-id=764865a52ecb6a6d"
       ]
     },
     {
-      "ref": "pkg:pypi/cffi@2.1.1?package-id=17b150c1183e3a68",
+      "ref": "pkg:pypi/cffi@2.1.1?package-id=343a84e933e71413",
       "dependsOn": [
-        "pkg:pypi/pycparser@3.0?package-id=6724c0520d57c1a9"
+        "pkg:pypi/pycparser@3.0?package-id=fe55fae3b42196ee"
       ]
     },
     {
-      "ref": "pkg:pypi/cryptography@50.0.2?package-id=b470f20f77e59bff",
+      "ref": "pkg:pypi/cryptography@50.0.2?package-id=56d86f834a9f76d4",
       "dependsOn": [
-        "pkg:pypi/cffi@2.1.1?package-id=17b150c1183e3a68",
-        "pkg:pypi/typing-extensions@4.16.0?package-id=6e0e0008f461671c"
+        "pkg:pypi/cffi@2.1.1?package-id=343a84e933e71413",
+        "pkg:pypi/typing-extensions@4.16.0?package-id=656fa29625b23e46"
       ]
     },
     {
-      "ref": "pkg:pypi/dotenv@0.9.9?package-id=bf4aed4a5f368993",
+      "ref": "pkg:pypi/dotenv@0.9.9?package-id=31d0a9741ca2656b",
       "dependsOn": [
-        "pkg:pypi/python-dotenv@1.2.4?package-id=a418829465aace68"
+        "pkg:pypi/python-dotenv@1.2.4?package-id=6a9fee7fb19cc601"
       ]
     },
     {
-      "ref": "pkg:pypi/flask@3.1.3?package-id=7c990cd0fb8ac181",
+      "ref": "pkg:pypi/flask@3.1.3?package-id=bbde72a1b7182f63",
       "dependsOn": [
-        "pkg:pypi/asgiref@3.12.1?package-id=a4e983e7580c322f",
-        "pkg:pypi/blinker@1.9.0?package-id=da9d2802ce56a425",
-        "pkg:pypi/click@8.5.0?package-id=2ee9ab83a36ede30",
-        "pkg:pypi/itsdangerous@2.2.0?package-id=2213593047384c43",
-        "pkg:pypi/jinja2@3.1.6?package-id=5ccaa4e5d51b4704",
-        "pkg:pypi/markupsafe@3.0.4?package-id=87fe34b49b387107",
-        "pkg:pypi/python-dotenv@1.2.4?package-id=a418829465aace68",
-        "pkg:pypi/werkzeug@3.1.9?package-id=ad8db71c3f5fd471"
+        "pkg:pypi/asgiref@3.12.1?package-id=ac8c83141531fb60",
+        "pkg:pypi/blinker@1.9.0?package-id=9b76eb1f7b7869d5",
+        "pkg:pypi/click@8.5.0?package-id=cecb4d89678041a8",
+        "pkg:pypi/itsdangerous@2.2.0?package-id=f83205337281fb94",
+        "pkg:pypi/jinja2@3.1.6?package-id=ceec97050797aade",
+        "pkg:pypi/markupsafe@3.0.4?package-id=da8656cadae5dc7d",
+        "pkg:pypi/python-dotenv@1.2.4?package-id=6a9fee7fb19cc601",
+        "pkg:pypi/werkzeug@3.1.9?package-id=9f97113b77fca4fc"
       ]
     },
     {
-      "ref": "pkg:pypi/httpcore2@2.13.1?package-id=81ee414f188ba55f",
+      "ref": "pkg:pypi/httpcore2@2.13.1?package-id=4995c2f031384a49",
       "dependsOn": [
-        "pkg:pypi/anyio@4.15.1?package-id=9d317dea03d42304",
-        "pkg:pypi/h11@0.16.0?package-id=96f51310486ea6ee",
-        "pkg:pypi/truststore@0.10.4?package-id=f9405c8f6a638520"
+        "pkg:pypi/anyio@4.15.1?package-id=1acbe5781e2d1391",
+        "pkg:pypi/h11@0.16.0?package-id=c6187121244cda93",
+        "pkg:pypi/truststore@0.10.4?package-id=031a0db79c149992"
       ]
     },
     {
-      "ref": "pkg:pypi/httpcore@1.0.9?package-id=df6cf35bd5df9fd6",
+      "ref": "pkg:pypi/httpcore@1.0.9?package-id=6bcb216f78692d05",
       "dependsOn": [
-        "pkg:pypi/anyio@4.15.1?package-id=9d317dea03d42304",
-        "pkg:pypi/certifi@2026.11.20?package-id=a34fde46b333d220",
-        "pkg:pypi/h11@0.16.0?package-id=96f51310486ea6ee"
+        "pkg:pypi/anyio@4.15.1?package-id=1acbe5781e2d1391",
+        "pkg:pypi/certifi@2026.11.20?package-id=e1bbe7f50c0fe763",
+        "pkg:pypi/h11@0.16.0?package-id=c6187121244cda93"
       ]
     },
     {
-      "ref": "pkg:pypi/httpx2@2.13.1?package-id=583bb216b4ba513d",
+      "ref": "pkg:pypi/httpx2@2.13.1?package-id=4a5ca85e609ea0dd",
       "dependsOn": [
-        "pkg:pypi/anyio@4.15.1?package-id=9d317dea03d42304",
-        "pkg:pypi/click@8.5.0?package-id=2ee9ab83a36ede30",
-        "pkg:pypi/httpcore2@2.13.1?package-id=81ee414f188ba55f",
-        "pkg:pypi/idna@3.20?package-id=94a80261b4881393",
-        "pkg:pypi/truststore@0.10.4?package-id=f9405c8f6a638520",
-        "pkg:pypi/typing-extensions@4.16.0?package-id=6e0e0008f461671c"
+        "pkg:pypi/anyio@4.15.1?package-id=1acbe5781e2d1391",
+        "pkg:pypi/click@8.5.0?package-id=cecb4d89678041a8",
+        "pkg:pypi/httpcore2@2.13.1?package-id=4995c2f031384a49",
+        "pkg:pypi/idna@3.20?package-id=078c50c234979333",
+        "pkg:pypi/truststore@0.10.4?package-id=031a0db79c149992",
+        "pkg:pypi/typing-extensions@4.16.0?package-id=656fa29625b23e46"
       ]
     },
     {
-      "ref": "pkg:pypi/httpx@0.28.1?package-id=97c80dd440712a7e",
+      "ref": "pkg:pypi/httpx@0.28.1?package-id=220e522c03484d28",
       "dependsOn": [
-        "pkg:pypi/anyio@4.15.1?package-id=9d317dea03d42304",
-        "pkg:pypi/certifi@2026.11.20?package-id=a34fde46b333d220",
-        "pkg:pypi/click@8.5.0?package-id=2ee9ab83a36ede30",
-        "pkg:pypi/httpcore@1.0.9?package-id=df6cf35bd5df9fd6",
-        "pkg:pypi/idna@3.20?package-id=94a80261b4881393"
+        "pkg:pypi/anyio@4.15.1?package-id=1acbe5781e2d1391",
+        "pkg:pypi/certifi@2026.11.20?package-id=e1bbe7f50c0fe763",
+        "pkg:pypi/click@8.5.0?package-id=cecb4d89678041a8",
+        "pkg:pypi/httpcore@1.0.9?package-id=6bcb216f78692d05",
+        "pkg:pypi/idna@3.20?package-id=078c50c234979333"
       ]
     },
     {
-      "ref": "pkg:pypi/jinja2@3.1.6?package-id=5ccaa4e5d51b4704",
+      "ref": "pkg:pypi/jinja2@3.1.6?package-id=ceec97050797aade",
       "dependsOn": [
-        "pkg:pypi/markupsafe@3.0.4?package-id=87fe34b49b387107"
+        "pkg:pypi/markupsafe@3.0.4?package-id=da8656cadae5dc7d"
       ]
     },
     {
-      "ref": "pkg:pypi/joserfc@1.8.0?package-id=df303ec4fb02244f",
+      "ref": "pkg:pypi/joserfc@1.8.0?package-id=764865a52ecb6a6d",
       "dependsOn": [
-        "pkg:pypi/cryptography@50.0.2?package-id=b470f20f77e59bff"
+        "pkg:pypi/cryptography@50.0.2?package-id=56d86f834a9f76d4"
       ]
     },
     {
-      "ref": "pkg:pypi/openai@3.26.0?package-id=73b030cdcf93d199",
+      "ref": "pkg:pypi/openai@3.26.0?package-id=c12aef7a39956ee6",
       "dependsOn": [
-        "pkg:pypi/anyio@4.15.1?package-id=9d317dea03d42304",
-        "pkg:pypi/httpx2@2.13.1?package-id=583bb216b4ba513d",
-        "pkg:pypi/jiter@0.17.0?package-id=b86a6ddaa46ff599",
-        "pkg:pypi/pydantic@2.13.5?package-id=b7d1d26a14d3dfbb",
-        "pkg:pypi/sniffio@1.3.1?package-id=b799c66a3885e9a4",
-        "pkg:pypi/typing-extensions@4.16.0?package-id=6e0e0008f461671c",
-        "pkg:pypi/urllib3@2.8.0?package-id=fc165bd7e1d06bca"
+        "pkg:pypi/anyio@4.15.1?package-id=1acbe5781e2d1391",
+        "pkg:pypi/httpx2@2.13.1?package-id=4a5ca85e609ea0dd",
+        "pkg:pypi/jiter@0.17.0?package-id=38fd227e0957d747",
+        "pkg:pypi/pydantic@2.13.5?package-id=3dad693968aace72",
+        "pkg:pypi/sniffio@1.3.1?package-id=f6530470c0b7538f",
+        "pkg:pypi/typing-extensions@4.16.0?package-id=656fa29625b23e46",
+        "pkg:pypi/urllib3@2.8.0?package-id=4ba976e0efedbd3b"
       ]
     },
     {
-      "ref": "pkg:pypi/psycopg-pool@3.3.3?package-id=1260cf214190a855",
+      "ref": "pkg:pypi/psycopg-pool@3.3.3?package-id=d0c7c445b494cda4",
       "dependsOn": [
-        "pkg:pypi/anyio@4.15.1?package-id=9d317dea03d42304",
-        "pkg:pypi/typing-extensions@4.16.0?package-id=6e0e0008f461671c"
+        "pkg:pypi/anyio@4.15.1?package-id=1acbe5781e2d1391",
+        "pkg:pypi/typing-extensions@4.16.0?package-id=656fa29625b23e46"
       ]
     },
     {
-      "ref": "pkg:pypi/psycopg@3.3.6?package-id=a28bca5333139c82",
+      "ref": "pkg:pypi/psycopg@3.3.6?package-id=2187c1fb848aa1e9",
       "dependsOn": [
-        "pkg:pypi/anyio@4.15.1?package-id=9d317dea03d42304",
-        "pkg:pypi/psycopg-binary@3.3.6?package-id=4c1e494d7fdf98be",
-        "pkg:pypi/psycopg-pool@3.3.3?package-id=1260cf214190a855",
-        "pkg:pypi/typing-extensions@4.16.0?package-id=6e0e0008f461671c"
+        "pkg:pypi/anyio@4.15.1?package-id=1acbe5781e2d1391",
+        "pkg:pypi/psycopg-binary@3.3.6?package-id=50a931c5bc898aa4",
+        "pkg:pypi/psycopg-pool@3.3.3?package-id=d0c7c445b494cda4",
+        "pkg:pypi/typing-extensions@4.16.0?package-id=656fa29625b23e46"
       ]
     },
     {
-      "ref": "pkg:pypi/pydantic-core@2.46.5?package-id=1aa9ef7765a32358",
+      "ref": "pkg:pypi/pydantic-core@2.46.5?package-id=93205c37ccf3b994",
       "dependsOn": [
-        "pkg:pypi/typing-extensions@4.16.0?package-id=6e0e0008f461671c"
+        "pkg:pypi/typing-extensions@4.16.0?package-id=656fa29625b23e46"
       ]
     },
     {
-      "ref": "pkg:pypi/pydantic@2.13.5?package-id=b7d1d26a14d3dfbb",
+      "ref": "pkg:pypi/pydantic@2.13.5?package-id=3dad693968aace72",
       "dependsOn": [
-        "pkg:pypi/annotated-types@0.8.0?package-id=9c986ae706e6f0e0",
-        "pkg:pypi/pydantic-core@2.46.5?package-id=1aa9ef7765a32358",
-        "pkg:pypi/typing-extensions@4.16.0?package-id=6e0e0008f461671c",
-        "pkg:pypi/typing-inspection@0.4.4?package-id=a495c4f68fc8451d"
+        "pkg:pypi/annotated-types@0.8.0?package-id=6fb0e82ebe9fe698",
+        "pkg:pypi/pydantic-core@2.46.5?package-id=93205c37ccf3b994",
+        "pkg:pypi/typing-extensions@4.16.0?package-id=656fa29625b23e46",
+        "pkg:pypi/typing-inspection@0.4.4?package-id=b694f1cd1cef75b1"
       ]
     },
     {
-      "ref": "pkg:pypi/pypdf@6.21.4?package-id=2ddea76b31be9217",
+      "ref": "pkg:pypi/pypdf@6.21.4?package-id=e0681f1a2ea92d71",
       "dependsOn": [
-        "pkg:pypi/cryptography@50.0.2?package-id=b470f20f77e59bff",
-        "pkg:pypi/typing-extensions@4.16.0?package-id=6e0e0008f461671c"
+        "pkg:pypi/cryptography@50.0.2?package-id=56d86f834a9f76d4",
+        "pkg:pypi/typing-extensions@4.16.0?package-id=656fa29625b23e46"
       ]
     },
     {
-      "ref": "pkg:pypi/python-docx@1.2.0?package-id=c9d7edf22954aa6b",
+      "ref": "pkg:pypi/python-docx@1.2.0?package-id=6d35e8c16805fdd9",
       "dependsOn": [
-        "pkg:pypi/lxml@6.1.3?package-id=d5a0b0c9099c512e",
-        "pkg:pypi/typing-extensions@4.16.0?package-id=6e0e0008f461671c"
+        "pkg:pypi/lxml@6.1.3?package-id=944acddf85990ab8",
+        "pkg:pypi/typing-extensions@4.16.0?package-id=656fa29625b23e46"
       ]
     },
     {
-      "ref": "pkg:pypi/python-dotenv@1.2.4?package-id=a418829465aace68",
+      "ref": "pkg:pypi/python-dotenv@1.2.4?package-id=6a9fee7fb19cc601",
       "dependsOn": [
-        "pkg:pypi/click@8.5.0?package-id=2ee9ab83a36ede30"
+        "pkg:pypi/click@8.5.0?package-id=cecb4d89678041a8"
       ]
     },
     {
-      "ref": "pkg:pypi/requests@2.34.2?package-id=c962a3fc88a8c6fa",
+      "ref": "pkg:pypi/requests@2.34.2?package-id=37366a828744abac",
       "dependsOn": [
-        "pkg:pypi/certifi@2026.11.20?package-id=a34fde46b333d220",
-        "pkg:pypi/charset-normalizer@3.5.2?package-id=3f0b67640f6f3bf1",
-        "pkg:pypi/idna@3.20?package-id=94a80261b4881393",
-        "pkg:pypi/urllib3@2.8.0?package-id=fc165bd7e1d06bca"
+        "pkg:pypi/certifi@2026.11.20?package-id=e1bbe7f50c0fe763",
+        "pkg:pypi/charset-normalizer@3.5.2?package-id=9b4fc8db6b8fea61",
+        "pkg:pypi/idna@3.20?package-id=078c50c234979333",
+        "pkg:pypi/urllib3@2.8.0?package-id=4ba976e0efedbd3b"
       ]
     },
     {
-      "ref": "pkg:pypi/sqlalchemy@2.1.4?package-id=4e17c8b020010bd5",
+      "ref": "pkg:pypi/sqlalchemy@2.1.4?package-id=3cfeb4785fb46d34",
       "dependsOn": [
-        "pkg:pypi/psycopg@3.3.6?package-id=a28bca5333139c82",
-        "pkg:pypi/sqlalchemy@2.1.4?package-id=4e17c8b020010bd5",
-        "pkg:pypi/typing-extensions@4.16.0?package-id=6e0e0008f461671c"
+        "pkg:pypi/psycopg@3.3.6?package-id=2187c1fb848aa1e9",
+        "pkg:pypi/sqlalchemy@2.1.4?package-id=3cfeb4785fb46d34",
+        "pkg:pypi/typing-extensions@4.16.0?package-id=656fa29625b23e46"
       ]
     },
     {
-      "ref": "pkg:pypi/typing-inspection@0.4.4?package-id=a495c4f68fc8451d",
+      "ref": "pkg:pypi/typing-inspection@0.4.4?package-id=b694f1cd1cef75b1",
       "dependsOn": [
-        "pkg:pypi/typing-extensions@4.16.0?package-id=6e0e0008f461671c"
+        "pkg:pypi/typing-extensions@4.16.0?package-id=656fa29625b23e46"
       ]
     },
     {
-      "ref": "pkg:pypi/werkzeug@3.1.9?package-id=ad8db71c3f5fd471",
+      "ref": "pkg:pypi/werkzeug@3.1.9?package-id=9f97113b77fca4fc",
       "dependsOn": [
-        "pkg:pypi/markupsafe@3.0.4?package-id=87fe34b49b387107"
+        "pkg:pypi/markupsafe@3.0.4?package-id=da8656cadae5dc7d"
       ]
     }
   ]
