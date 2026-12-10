@@ -21,7 +21,9 @@ from jobrec.openaiapi import (
 )
 from pydantic import ValidationError
 from jobrec.job_store import (
+    JobListingTable,
     count_finalized_listings,
+    count_listings,
     ensure_job_listing_schema,
 )
 from threading import Thread
@@ -30,13 +32,12 @@ import uuid
 from pypdf import PdfReader
 from docx import Document
 from dotenv import load_dotenv
-from jobrec.saved_jobs import (
-    LISTS,
-    get_saved_jobs,
-    is_saved,
-    migrate_bookmarks,
-    save_job,
-    unsave_job,
+import jobrec.auth as auth
+from jobrec.bookmarks import (
+    add_bookmark,
+    get_bookmarked_jobs,
+    is_bookmarked,
+    remove_bookmark,
 )
 from jobrec.jobs import MAX_JOB_RESULTS, MAX_PAGE_SIZE, get_jobs, get_job
 from jobrec.reports import InvalidReport, has_reported, report_job, validate_report
@@ -66,7 +67,6 @@ mock_userid: str = "test|mockuser1"
 
 engine = create_engine(env.get("DATABASE_URL", "sqlite+pysqlite:///user_skills.db"))
 ensure_job_listing_schema(engine)
-migrate_bookmarks(engine)
 
 # Development only: clear user data whenever app starts
 if env.get("DEV") is not None:
@@ -322,7 +322,6 @@ def job_detail_api(job_id: str):
     return jsonify(job)
 
 
-
 # Report a job listing. The report itself is stored anonymously; the job is hidden from
 # this user's recommendations. More than REPORT_LIMIT reports in an hour puts the user on hold.
 @app.route("/api/jobs/<job_id>/report", methods=["POST"])
@@ -344,28 +343,25 @@ def report_job_api(job_id: str):
         return jsonify(reported=True), 200
     return jsonify(reported=True), 201
 
-# The user's saved job lists: /api/bookmarks and /api/applied.
-@app.route("/api/<any(" + ", ".join(LISTS) + "):list_name>")
+
+@app.route("/api/bookmarks")
 @require_auth
-def saved_jobs_api(list_name: str):
-    return jsonify(get_saved_jobs(engine, get_user_id(), list_name))
+def bookmarks_api():
+    return jsonify(get_bookmarked_jobs(engine, get_user_id()))
 
 
-# GET: whether the job is on the list. PUT: add it. DELETE: remove it.
-@app.route(
-    "/api/<any(" + ", ".join(LISTS) + "):list_name>/<job_id>",
-    methods=["GET", "PUT", "DELETE"],
-)
+# GET: whether the job is bookmarked. PUT: bookmark it. DELETE: remove the bookmark.
+@app.route("/api/bookmarks/<job_id>", methods=["GET", "PUT", "DELETE"])
 @require_auth
-def saved_job_api(list_name: str, job_id: str):
+def bookmark_api(job_id: str):
     user_id = get_user_id()
     if request.method == "PUT":
         if get_job(job_id, engine, user_id) is None:
             return jsonify(error="Job not found"), 404
-        save_job(engine, user_id, list_name, job_id)
+        add_bookmark(engine, user_id, job_id)
     elif request.method == "DELETE":
-        unsave_job(engine, user_id, list_name, job_id)
-    return jsonify(saved=is_saved(engine, user_id, list_name, job_id))
+        remove_bookmark(engine, user_id, job_id)
+    return jsonify(bookmarked=is_bookmarked(engine, user_id, job_id))
 
 
 def allowed_file(filename):
