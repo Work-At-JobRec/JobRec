@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:bb9e010a-38b3-4e6c-8259-1ddb820ccfd7",
+  "serialNumber": "urn:uuid:cfc43ad4-6ac1-4068-b827-bd718568e38a",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-10T23:12:24Z",
+    "timestamp": "2026-12-10T23:16:29Z",
     "tools": {
       "components": [
         {
@@ -14986,7 +14986,7 @@
       ]
     },
     {
-      "bom-ref": "pkg:pypi/uwsgi@2.0.31?package-id=f09e6c08ce898295",
+      "bom-ref": "pkg:pypi/uwsgi@2.0.31?package-id=6e1cafe8e304f126",
       "type": "library",
       "author": "Unbit <info@unbit.it>",
       "name": "uwsgi",
