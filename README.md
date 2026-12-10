@@ -1,4 +1,5 @@
 # JobRec
+<img alt="gitleaks badge" src="https://img.shields.io/badge/protected%20by-gitleaks-blue">
 
 The applicant-focused job board you didn't know you needed
 
@@ -19,6 +20,12 @@ If you want to try your hand at self-hosting this app, you will need to first ge
 [Reference](doc/reference.md): system structure, APIs, configuration, database schemas, job sources, and listing pruning
 [Tutorial](https://github.com/Work-At-JobRec/JobRec/blob/main/docs/tutorial.md)
 [How To](https://github.com/Work-At-JobRec/JobRec/blob/main/docs/how-to.md)
+
+# Known Issues
+A few outstanding issues remain in the final deployed version:
+* constraining job search by area is currently non-functional, but this feature is in development
+*  A few UI modifications in response to user acceptance testing and course feedback remain unimplemented, but they are mostly nonfunctional
+*  Though job recommendations are generally accurate, displayed compatibility scores are still low due to the algorithm used for job matching. This doesn't have an impact on the usefulness of recommendations, but it may lead users to believe they are less qualified for jobs than they truly are. 
 
 # Contributors
 - Luna Brown

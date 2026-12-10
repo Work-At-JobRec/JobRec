@@ -52,6 +52,7 @@ _JOB_TYPE_PATTERNS = (
 )
 from jobrec.job_store import JobListingTable, to_job_listing
 from jobrec.openaiapi import UserInfoTable
+from jobrec.reports import hidden_keys
 from jobrec.skill_detection import (
     CanonicalSkillTable,
     ListingSkillTable,
@@ -423,6 +424,12 @@ def _ranked_jobs(
         )
         if not listing_rows:
             return []
+        # Jobs this user reported are left out of their recommendations
+        hidden = hidden_keys(
+            session,
+            user_id,
+            [f"{row.source}-{row.source_job_id or row.id}" for row in listing_rows],
+        )
 
         skill_rows = session.execute(
             select(
@@ -452,6 +459,8 @@ def _ranked_jobs(
             if row.source_job_id and any(
                 character in row.source_job_id for character in _UNSAFE_ID_CHARS
             ):
+                continue
+            if f"{row.source}-{row.source_job_id or row.id}" in hidden:
                 continue
             requirements = requirements_by_listing.get(row.id, [])
             compatibility, _ = _compatibility(

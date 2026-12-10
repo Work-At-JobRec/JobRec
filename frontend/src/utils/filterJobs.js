@@ -1,4 +1,4 @@
-// Client-side filtering for the Search page. Empty filters match everything.
+// Client-side filtering for the Jobs page. Empty filters match everything.
 
 export const POSITION_TYPES = ["Full Time", "Part Time", "Internship", "Contract"];
 
@@ -9,7 +9,7 @@ const SALARY_UNITS = { yr: "Year", year: "Year", mo: "Month", month: "Month", hr
 export const EMPTY_FILTERS = {
   keywords: "",
   location: "",
-  radius: 10,
+  radius: "",
   salaryMin: "",
   salaryMax: "",
   salaryPer: "Year",

@@ -6,11 +6,13 @@ import re
 from collections import Counter
 from enum import Enum
 from pathlib import Path
-from typing import cast
+from typing import Optional, cast
 
 from openai import OpenAI
 from pydantic import BaseModel, Field, create_model
-from sqlalchemy import Float, ForeignKey, Integer, String, select, update
+from sqlalchemy import Float, ForeignKey, Integer, String, case, select, update
+from sqlalchemy.dialects.postgresql import insert as postgresql_insert
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
@@ -106,6 +108,41 @@ def _openai_client() -> OpenAI:
     if _client is None:
         _client = OpenAI()
     return _client
+
+
+# Discovered skills become shared catalog entries, so a name the model returns is
+# checked before it is stored (#125). The limits were set against the real catalog:
+# long descriptive skills are normal there, but sentences, links, markup and
+# instruction-like text are not skills.
+MAX_SKILL_NAME_LENGTH = 150
+_URL = re.compile(r"(?i)://|\bwww\.|\b[\w-]+\.(com|org|net|io|ai|dev|co|edu|gov|app)/")
+_MARKUP_OR_CONTROL = re.compile(r"[<>{}`\\|\x00-\x1f\x7f]")
+_INSTRUCTION_LIKE = re.compile(
+    r"(?i)\b(ignore|disregard|forget|override)\b.{0,40}\b(previous|prior|above|earlier|all|instructions?|rules)\b"
+    r"|\byou (are|must|should|will)\b|\bact as\b|\bpretend\b|\bsystem prompt\b|\binstructions?\b"
+    r"|\bassistant\b|\bdeveloper message\b"
+)
+
+
+def skill_name_problem(name: object) -> Optional[str]:
+    """Why a model-returned skill name must not be stored, or None when it is acceptable."""
+    if not isinstance(name, str) or not name.strip():
+        return "empty"
+    if len(name.strip()) > MAX_SKILL_NAME_LENGTH:
+        return f"longer than {MAX_SKILL_NAME_LENGTH} characters"
+    if not any(ch.isalnum() for ch in name):
+        return "no letters or digits"
+    if _URL.search(name):
+        return "contains a URL"
+    if _MARKUP_OR_CONTROL.search(name):
+        return "contains markup or control characters"
+    if _INSTRUCTION_LIKE.search(name):
+        return "reads like an instruction"
+    return None
+
+
+def is_valid_skill_name(name: object) -> bool:
+    return skill_name_problem(name) is None
 
 
 def _normalized_name(name: str) -> str:
@@ -233,6 +270,10 @@ def _persist_discovered_skills(session: Session, skills: list[DiscoveredSkill]) 
         for row in session.scalars(select(CanonicalSkillTable))
     }
     for skill in skills:
+        problem = skill_name_problem(skill.skill_name)
+        if problem:
+            logger.warning("Not storing skill %r: %s", skill.skill_name[:80], problem)
+            continue
         normalized = _normalized_name(skill.skill_name)
         if normalized and normalized not in catalog:
             row = CanonicalSkillTable(
@@ -242,10 +283,7 @@ def _persist_discovered_skills(session: Session, skills: list[DiscoveredSkill]) 
             catalog[normalized] = row
 
     session.flush()
-    existing_connections = {
-        (row.skill_a_id, row.skill_b_id): row
-        for row in session.scalars(select(SkillConnectionTable))
-    }
+    connection_distances: dict[tuple[int, int], float] = {}
     for skill in skills:
         source = catalog.get(_normalized_name(skill.skill_name))
         if source is None:
@@ -255,17 +293,46 @@ def _persist_discovered_skills(session: Session, skills: list[DiscoveredSkill]) 
             if target is None or target.id == source.id:
                 continue
             edge_key = (min(source.id, target.id), max(source.id, target.id))
-            existing = existing_connections.get(edge_key)
-            if existing is None:
-                existing = SkillConnectionTable(
-                    skill_a_id=edge_key[0],
-                    skill_b_id=edge_key[1],
-                    distance=connection.distance,
+            existing_distance = connection_distances.get(edge_key)
+            if existing_distance is None or connection.distance < existing_distance:
+                connection_distances[edge_key] = connection.distance
+
+    if not connection_distances:
+        return
+
+    bind = session.get_bind()
+    if bind.dialect.name == "postgresql":
+        insert_connection = postgresql_insert
+    elif bind.dialect.name == "sqlite":
+        insert_connection = sqlite_insert
+    else:
+        raise RuntimeError(
+            f"Skill connection upserts are unsupported for {bind.dialect.name}"
+        )
+
+    table = SkillConnectionTable.__table__
+    statement = insert_connection(SkillConnectionTable).values(
+        [
+            {
+                "skill_a_id": skill_a_id,
+                "skill_b_id": skill_b_id,
+                "distance": distance,
+            }
+            for (skill_a_id, skill_b_id), distance in connection_distances.items()
+        ]
+    )
+    excluded_distance = statement.excluded.distance
+    session.execute(
+        statement.on_conflict_do_update(
+            index_elements=[table.c.skill_a_id, table.c.skill_b_id],
+            set_={
+                "distance": case(
+                    (excluded_distance < table.c.distance, excluded_distance),
+                    else_=table.c.distance,
                 )
-                session.add(existing)
-                existing_connections[edge_key] = existing
-            else:
-                existing.distance = min(existing.distance, connection.distance)
+            },
+        )
+    )
 
 
 def detect_document_skills(
@@ -281,6 +348,8 @@ def detect_document_skills(
     empty catalog skips the constrained request and requires one.
     """
     if not document_text.strip():
+        if document_type == "job listing":
+            raise ValueError("Job listing description is empty")
         return [], []
     if candidate_cap < 1:
         raise ValueError("candidate_cap must be at least 1")
@@ -374,6 +443,10 @@ def detect_document_skills(
     discovered: dict[str, DiscoveredSkill] = {}
     if unconstrained is not None:
         for skill in unconstrained.skills:
+            problem = skill_name_problem(skill.skill_name)
+            if problem:
+                logger.warning("Dropping discovered skill %r: %s", skill.skill_name[:80], problem)
+                continue
             normalized = _normalized_name(skill.skill_name)
             if not normalized or normalized in catalog_by_name or normalized in matched:
                 continue

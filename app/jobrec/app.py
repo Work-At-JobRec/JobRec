@@ -5,9 +5,9 @@ import time
 from urllib.parse import urlparse
 from flask import (
     Flask,
-    flash,
     request,
-    redirect,
+    render_template,
+    url_for,
     jsonify,
     Response,
 )
@@ -17,8 +17,9 @@ from jobrec.openaiapi import (
     UserInfoTable,
     update_skill_db,
     UserInfo,
-    update_user_info,
+    clean_user_info,
 )
+from pydantic import ValidationError
 from jobrec.job_store import (
     count_finalized_listings,
     ensure_job_listing_schema,
@@ -38,6 +39,7 @@ from jobrec.saved_jobs import (
     unsave_job,
 )
 from jobrec.jobs import MAX_JOB_RESULTS, MAX_PAGE_SIZE, get_jobs, get_job
+from jobrec.reports import InvalidReport, has_reported, report_job, validate_report
 from jobrec.auth import require_auth, get_user_id
 import importlib
 import logging
@@ -56,7 +58,6 @@ ALLOWED_EXTENSIONS = {"pdf", "docx"}
 os.makedirs(RESUME_FOLDER, exist_ok=True)
 app = Flask(__name__)
 app.config["UPLOAD_FOLDER"] = RESUME_FOLDER
-app.secret_key = "test"
 
 os.makedirs(RESUME_FOLDER, mode=600, exist_ok=True)
 
@@ -76,34 +77,34 @@ if env.get("DEV") is not None:
 @app.route("/api/update_profile", methods=["PUT"])
 @require_auth
 def update_profile():
-    data = request.get_json()
-    user_id = get_user_id()
+    """Replace the user's whole profile with the one they edited by hand.
 
-    name = data.get("name")
-    email = data.get("email")
-    phone = data.get("phone")
-    address = data.get("address")
-    # TODO: validation
-    skills = data.get("skills")
-    education = data.get("education")
-    projects = data.get("projects")
-    socials = data.get("socials")
-    employment_history = data.get("employment_history")
-    # TODO: probably needs some model_validates before this point
-    return jsonify(
-        update_user_info(
-            user_id,
-            name,
-            email,
-            phone,
-            address,
-            skills,
-            education,
-            projects,
-            socials,
-            employment_history,
+    The body is a complete profile in the same shape GET /api/profile returns.
+    """
+    try:
+        user_info = clean_user_info(
+            UserInfo.model_validate(request.get_json(silent=True) or {})
         )
-    )
+    except ValidationError as e:
+        return jsonify(error=e.errors(include_url=False, include_input=False)), 400
+
+    user_id = get_user_id()
+    with Session(engine) as session:
+        row = session.get(UserInfoTable, user_id)
+        if row is None:
+            session.add(
+                UserInfoTable(
+                    user_id=user_id, info=user_info.model_dump(), done_processing=True
+                )
+            )
+        elif not row.done_processing:
+            # A resume is still being parsed and would overwrite these edits
+            return jsonify(error="Your resume is still being parsed"), 409
+        else:
+            row.info = user_info.model_dump()
+        session.commit()
+
+    return jsonify(status="done", user_info=user_info.model_dump())
 
 
 # given a user and a listing, estimate the percentage of candidates the user exceeds in qualifications
@@ -115,14 +116,6 @@ def get_candidate_percentile():
 
     listing_id = data.get("listing_id")
     return jsonify("not implemented"), 500
-
-
-# prune jobs from the database which are closed
-@app.route("/api/prune", methods=["POST"])
-@require_auth
-def prune_old_jobs():
-    # TODO: ensure user is admin, then prune
-    raise NotImplementedError
 
 
 @app.route("/api/run_scraper", methods=["POST"])
@@ -149,14 +142,14 @@ def complete_onboarding():
             user_info.name = request.form.get("name")
             user_info.email = request.form.get("email")
             user_info.phone = request.form.get("phone")
-            user_info.location = request.form.get("address")
+            user_info.location = request.form.get("location")
             user_info_raw.info = user_info.model_dump()
         except:
             new_user_personals = UserInfo(
                 name=request.form.get("name"),
                 email=request.form.get("email"),
                 phone=request.form.get("phone"),
-                location=request.form.get("address"),
+                location=request.form.get("location"),
                 skills=[],
                 education=[],
                 projects=[],
@@ -325,8 +318,31 @@ def job_detail_api(job_id: str):
     job = get_job(job_id, engine, get_user_id(), desired_salary)
     if job is None:
         return jsonify(error="Job not found"), 404
+    job["reported"] = has_reported(engine, get_user_id(), job_id)
     return jsonify(job)
 
+
+
+# Report a job listing. The report itself is stored anonymously; the job is hidden from
+# this user's recommendations. More than REPORT_LIMIT reports in an hour puts the user on hold.
+@app.route("/api/jobs/<job_id>/report", methods=["POST"])
+@require_auth
+def report_job_api(job_id: str):
+    user_id = get_user_id()
+    body = request.get_json(silent=True) or {}
+    try:
+        reason, details = validate_report(body.get("reason"), body.get("details"))
+    except InvalidReport as err:
+        return jsonify(error=str(err)), 400
+    if get_job(job_id, engine, user_id) is None:
+        return jsonify(error="Job not found"), 404
+    result = report_job(engine, user_id, job_id, reason, details)
+    if result.status == "on_hold":
+        logger.warning("Report limit reached; holding further reports from this user for now")
+        return jsonify(error="Too many reports in the last hour. Please try again later."), 429
+    if result.status == "already_reported":
+        return jsonify(reported=True), 200
+    return jsonify(reported=True), 201
 
 # The user's saved job lists: /api/bookmarks and /api/applied.
 @app.route("/api/<any(" + ", ".join(LISTS) + "):list_name>")
@@ -402,15 +418,14 @@ def get_version():
 def upload_file():
     user_id = get_user_id()
     # check if the post request has the file part
+    # The frontend reads the status code; flash() would need a session secret key (#224).
     if "resume" not in request.files:
-        flash("No file part")
-        return redirect(request.url)
+        return jsonify(error="No resume file was uploaded"), 400
     file = request.files["resume"]
     # If the user does not select a file, the browser submits an
     # empty file without a filename.
     if file.filename == "":
-        flash("No selected file")
-        return redirect(request.url)
+        return jsonify(error="No resume file was uploaded"), 400
     if file and allowed_file(file.filename):
         filename = upload_filename(user_id, file.filename)
         filepath = os.path.join(app.config["UPLOAD_FOLDER"], filename)

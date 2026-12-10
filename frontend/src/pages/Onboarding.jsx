@@ -2,13 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuthenticatedUser } from "../hooks/useAuthenticatedUser";
 import Navbar from "../components/Navbar";
-
-const fields = [
-  { name: "name", label: "Name", type: "text" },
-  { name: "email", label: "Email", type: "email" },
-  { name: "phone", label: "Phone Number", type: "tel" },
-  { name: "address", label: "Address", type: "text" },
-];
+import { STATE_SELECT_STYLE, US_STATES, joinLocation } from "../utils/location.js";
 
 export default function Onboarding() {
       const { isAuthenticated, isLoading,  getAccessTokenSilently} = useAuthenticatedUser();
@@ -50,6 +44,10 @@ export default function Onboarding() {
         // Read the form data
         const form = e.target;
         const data = new FormData(form);
+        // Save location as "City, ST", the same format the Edit Profile pop-up uses.
+        data.set("location", joinLocation(data.get("city"), data.get("state")));
+        data.delete("city");
+        data.delete("state");
         setFormData(data);
       }
 
@@ -99,9 +97,28 @@ export default function Onboarding() {
                     <label htmlFor="phone" className={label}>Phone Number</label>
                     <input type="tel" id="phone" name="phone" className={input} required />
                 </div>
-                <div>
-                    <label htmlFor="address" className={label}>Address</label>
-                    <input type="text" id="address" name="address" className={input} required />
+                {/* City takes the leftover width; State is a narrower column next to it, each with its own label */}
+                <div className="grid grid-cols-[1fr_104px] gap-2">
+                    <div className="min-w-0">
+                        <label htmlFor="city" className={label}>City</label>
+                        <input type="text" id="city" name="city" className={`${input} min-w-0`} required />
+                    </div>
+                    <div className="min-w-0">
+                        <label htmlFor="state" className={label}>State</label>
+                        <select
+                            id="state"
+                            name="state"
+                            defaultValue=""
+                            className={`${input} min-w-0 appearance-none cursor-pointer pr-8`}
+                            style={STATE_SELECT_STYLE}
+                            required
+                        >
+                            <option value="" disabled>–</option>
+                            {US_STATES.map(([abbr, stateName]) => (
+                                <option key={abbr} value={abbr} title={stateName}>{abbr}</option>
+                            ))}
+                        </select>
+                    </div>
                 </div>
             </div>
             <div className="flex justify-center gap-4">

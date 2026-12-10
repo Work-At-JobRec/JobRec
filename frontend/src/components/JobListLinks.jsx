@@ -8,10 +8,10 @@ const buttonClass =
 export default function JobListLinks() {
   return (
     <div className="flex flex-wrap justify-center gap-4">
-      <Link to="/applied" target="_blank" rel="noopener noreferrer" className={buttonClass}>
+      <Link to="/applied" rel="noopener noreferrer" className={buttonClass}>
         Applied Jobs
       </Link>
-      <Link to="/bookmarks" target="_blank" rel="noopener noreferrer" className={buttonClass}>
+      <Link to="/bookmarks" rel="noopener noreferrer" className={buttonClass}>
         Bookmarks
       </Link>
     </div>

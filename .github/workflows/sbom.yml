@@ -1,7 +1,11 @@
-# Generates docs/SBOM.json, a CycloneDX software bill of materials, with Syft.
-# It lists the packages installed for the build (backend Poetry environment and
-# frontend node_modules) with their versions and licenses; see .syft.yaml.
-# On main the regenerated file is committed back whenever a component changes.
+# Generates doc/SBOM.json, a CycloneDX software bill of materials, with Syft,
+# and scans it with Grype into doc/vulnerability-report.txt.
+# The SBOM lists the packages installed for the production build (backend Poetry
+# environment: main group plus uWSGI, as deploy-to-aws.yml installs it; and frontend
+# node_modules) with their
+# versions and licenses; see .syft.yaml. The scan only reports: findings are
+# reviewed in doc/sbom-status.md and never fail the build.
+# On main both files are committed back whenever a component or a finding changes.
 
 name: SBOM
 
@@ -36,7 +40,11 @@ jobs:
         python -m pip install --upgrade pip poetry
         cd app
         poetry config virtualenvs.in-project true
-        poetry install --no-root --no-interaction
+        # deploy-to-aws.yml adds uWSGI on the server, so add it here too
+        poetry add uwsgi --lock
+        poetry install --no-root --no-interaction --only main
+        # keep the checkout clean for the commit step
+        git checkout -- pyproject.toml poetry.lock
 
     - name: Set up Node 20
       uses: actions/setup-node@v4
@@ -53,38 +61,84 @@ jobs:
       with:
         syft-version: v1.54.1
 
-    - name: Generate docs/SBOM.json
+    - name: Generate doc/SBOM.json
       run: |
         version=$(grep -m1 '^version' app/pyproject.toml | cut -d'"' -f2)
         "${{ steps.syft.outputs.cmd }}" scan dir:. --config .syft.yaml \
           --source-name jobrec --source-version "$version" \
-          -o cyclonedx-json=docs/SBOM.json
+          -o cyclonedx-json=doc/SBOM.json
 
     - name: Fill licenses declared only as classifiers
-      run: python .github/scripts/fill_sbom_licenses.py docs/SBOM.json
+      run: python .github/scripts/fill_sbom_licenses.py doc/SBOM.json
 
     - name: Check SBOM
-      run: python .github/scripts/check_sbom.py docs/SBOM.json
+      run: python .github/scripts/check_sbom.py doc/SBOM.json
 
-    - name: Upload SBOM
+    - name: Install Grype
+      id: grype
+      uses: anchore/scan-action/download-grype@v7.4.2
+      with:
+        grype-version: v0.122.0
+
+    - name: Scan doc/SBOM.json for known vulnerabilities
+      run: |
+        grype="${{ steps.grype.outputs.cmd }}"
+        version=$(jq -r '.metadata.component.version' doc/SBOM.json)
+        {
+          echo "# Grype $("$grype" version -o json | jq -r .version) scan of doc/SBOM.json (jobrec $version)"
+          echo "# Commit ${GITHUB_SHA::7}, $(date -u +%Y-%m-%dT%H:%MZ), run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          echo "# Review and plan for remaining findings: doc/sbom-status.md"
+          "$grype" sbom:doc/SBOM.json -o table --sort-by severity
+        } > doc/vulnerability-report.txt
+        cat doc/vulnerability-report.txt
+        { echo '```'; cat doc/vulnerability-report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Upload SBOM and vulnerability report
       uses: actions/upload-artifact@v4
       with:
         name: SBOM
-        path: docs/SBOM.json
+        path: |
+          doc/SBOM.json
+          doc/vulnerability-report.txt
 
-    - name: Commit updated SBOM to main
+    - name: Commit updated SBOM and report to main
       if: github.event_name == 'push' && github.ref == 'refs/heads/main'
       run: |
-        # Ignore the serial number and timestamp, which change on every run.
+        # Ignore the serial number, timestamp and report header, which change on every run.
         strip='del(.serialNumber, .metadata.timestamp)'
-        if git cat-file -e HEAD:docs/SBOM.json 2>/dev/null && \
-           diff <(git show HEAD:docs/SBOM.json | jq -S "$strip") <(jq -S "$strip" docs/SBOM.json) > /dev/null; then
-          echo "SBOM unchanged"
+        sbom_same=false
+        report_same=false
+        if git cat-file -e HEAD:doc/SBOM.json 2>/dev/null && \
+           diff <(git show HEAD:doc/SBOM.json | jq -S "$strip") <(jq -S "$strip" doc/SBOM.json) > /dev/null; then
+          sbom_same=true
+        fi
+        if git cat-file -e HEAD:doc/vulnerability-report.txt 2>/dev/null && \
+           diff <(git show HEAD:doc/vulnerability-report.txt | grep -v '^#') <(grep -v '^#' doc/vulnerability-report.txt) > /dev/null; then
+          report_same=true
+        fi
+        if $sbom_same && $report_same; then
+          echo "SBOM and vulnerability report unchanged"
           exit 0
         fi
         git config user.name "github-actions[bot]"
         git config user.email "41898519+github-actions[bot]@users.noreply.github.com"
-        git add docs/SBOM.json
-        git commit -m "Update docs/SBOM.json [skip ci]"
-        git pull --rebase origin main
-        git push origin HEAD:main
+        git add doc/SBOM.json doc/vulnerability-report.txt
+        git commit -m "Update doc/SBOM.json and doc/vulnerability-report.txt [skip ci]"
+        # A run cancelled by a newer push may already have pushed its own SBOM commit (#219).
+        # This run is for the newer commit, so on a conflict keep this run's files.
+        # If main has moved on to different dependencies, this SBOM is out of date: skip the
+        # push and leave it to the run for that newer commit.
+        deps="app/pyproject.toml app/poetry.lock frontend/package.json frontend/package-lock.json"
+        for attempt in 1 2 3; do
+          git fetch -q origin main
+          if ! git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- $deps; then
+            echo "Dependencies changed on main since $GITHUB_SHA; the newer run updates the SBOM"
+            exit 0
+          fi
+          if git pull --rebase -X theirs origin main && git push origin HEAD:main; then
+            exit 0
+          fi
+          git rebase --abort 2>/dev/null || true
+          sleep $((attempt * 5))
+        done
+        exit 1

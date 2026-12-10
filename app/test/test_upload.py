@@ -38,9 +38,11 @@ def ignore_auth(f):
 
 from jobrec.openaiapi import (
     Base,
+    Social,
     UserInfoTable,
     UserInfo,
     SkillRanking,
+    parse_resume,
     update_skill_db,
 )
 
@@ -216,7 +218,8 @@ def test_txt_upload_is_rejected(tmp_path):
         headers=fake_headers,
     )
 
-    assert not (tmp_path / "resume.txt").exists()
+    assert response.status_code == 400
+    assert not list(tmp_path.iterdir())
 
 
 # Tests if a dummy png resume is rejected
@@ -237,7 +240,8 @@ def test_png_upload_is_rejected(tmp_path):
         headers=fake_headers,
     )
 
-    assert not (tmp_path / "resume.png").exists()
+    assert response.status_code == 400
+    assert not list(tmp_path.iterdir())
 
 
 # Tests if extracted skills are displayed on the user profile
@@ -303,7 +307,7 @@ def test_persistence(tmp_path):
     personal_data = {
         "name": "Kanade Yoisaki",
         "email": "k@gmail.com",
-        "address": "here",
+        "location": "West Lafayette, IN",
         "phone": "(555) 393-9393",
     }
     with patch("jobrec.app.engine", test_engine):
@@ -322,7 +326,7 @@ def test_persistence(tmp_path):
     assert response.status_code == 200
     data = UserInfo.model_validate(response.get_json().get("user_info"))
     assert not (data is None)
-    assert data.location == personal_data.get("address")
+    assert data.location == personal_data.get("location")
     assert data.email == personal_data.get("email")
     assert data.name == personal_data.get("name")
     assert data.phone == personal_data.get("phone")
@@ -375,7 +379,9 @@ def test_api_returns_correct_personals(tmp_path):
 # --- #116: uploads are stored under a per-user random name, never the name the browser sent ---
 
 RESUME_PDF = os.path.join(
-    os.path.dirname(__file__), "test_resumes", "Jane_Smith_-_Public_Resume_Spring_2026-1.pdf"
+    os.path.dirname(__file__),
+    "test_resumes",
+    "Jane_Smith_-_Public_Resume_Spring_2026-1.pdf",
 )
 
 
@@ -402,7 +408,12 @@ def test_upload_filename_is_per_user_random_and_keeps_the_extension():
     assert first != second
     assert first.split("-")[0] == second.split("-")[0]
     assert first.split("-")[0] != other.split("-")[0]
-    assert "My" not in first and "(" not in first and "/" not in first and "\\" not in first
+    assert (
+        "My" not in first
+        and "(" not in first
+        and "/" not in first
+        and "\\" not in first
+    )
 
 
 # The file on disk does not carry the browser's filename, and the parse thread gets the stored path
@@ -428,13 +439,20 @@ def test_two_users_uploading_the_same_filename_get_separate_files(tmp_path):
     app.config["UPLOAD_FOLDER"] = str(tmp_path)
     client = app.test_client()
 
-    with patch("jobrec.auth.api_client.verify_access_token", new=mock_verify_access_token):
+    with patch(
+        "jobrec.auth.api_client.verify_access_token", new=mock_verify_access_token
+    ):
         with patch("jobrec.app.get_user_id", return_value="auth0|alice"):
-            first, _ = post_resume(client, "resume.pdf")
+            first, alice_thread = post_resume(client, "resume.pdf")
         with patch("jobrec.app.get_user_id", return_value="auth0|bob"):
-            second, _ = post_resume(client, "resume.pdf")
+            second, bob_thread = post_resume(client, "resume.pdf")
 
     assert first.status_code == 200 and second.status_code == 200
+    for owner, worker in [("auth0|alice", alice_thread), ("auth0|bob", bob_thread)]:
+        worker.return_value.start.assert_called_once_with()
+        assigned_user, _, path = worker.call_args.kwargs["args"]
+        assert assigned_user == owner
+        assert os.path.isfile(path)
     saved = sorted(p.name for p in tmp_path.iterdir())
     assert len(saved) == 2
     assert "resume.pdf" not in saved
@@ -442,6 +460,7 @@ def test_two_users_uploading_the_same_filename_get_separate_files(tmp_path):
 
 
 # --- #117: the upload route does not print the request to the function log ---
+
 
 @ignore_auth
 def test_upload_does_not_print_the_request(tmp_path, capsys):
@@ -455,12 +474,11 @@ def test_upload_does_not_print_the_request(tmp_path, capsys):
     assert "Jane_Smith_Resume.pdf" not in captured.out
     assert "ImmutableMultiDict" not in captured.out
 
+
 @ignore_auth
 def test_skip_onboarding_creates_empty_profile(tmp_path):
     test_db = tmp_path / "test_skip.db"
-    test_engine = create_engine(
-        f"sqlite+pysqlite:///{test_db}"
-    )
+    test_engine = create_engine(f"sqlite+pysqlite:///{test_db}")
     Base.metadata.create_all(test_engine)
 
     client = app.test_client()
@@ -484,12 +502,26 @@ def test_skip_onboarding_creates_empty_profile(tmp_path):
     assert data["user_info"]["name"] is None
     assert data["user_info"]["skills"] == []
 
+
 # --- #115: the uploaded resume is deleted once parsing has finished, and so is the copy sent to OpenAI ---
 
 
 def make_user_info(**fields):
+    if "socials" in fields:
+        return UserInfo(
+            skills=[],
+            education=[],
+            projects=[],
+            employment_history=[],
+            **fields,
+        )
     return UserInfo(
-        skills=[], education=[], projects=[], socials=[], employment_history=[], **fields
+        skills=[],
+        education=[],
+        projects=[],
+        socials=[],
+        employment_history=[],
+        **fields,
     )
 
 
@@ -515,7 +547,9 @@ def test_update_skill_db_deletes_the_resume_after_a_successful_parse(tmp_path):
     resume = tmp_path / "resume.pdf"
     resume.write_bytes(b"%PDF-1.4 fake")
 
-    with patch("jobrec.openaiapi.parse_resume", return_value=make_user_info(name="Jane")):
+    with patch(
+        "jobrec.openaiapi.parse_resume", return_value=make_user_info(name="Jane")
+    ):
         update_skill_db(mock_user, engine, str(resume))
 
     assert not resume.exists()
@@ -579,6 +613,49 @@ def test_parse_resume_deletes_the_openai_copy_when_the_model_call_fails(tmp_path
     resume.unlink()
 
 
+# Socials with invalid URLs are not allowed to be uploaded
+def test_non_http_urls_not_allowed_for_socials(tmp_path):
+    resume = tmp_path / "resume.pdf"
+    resume.write_bytes(b"%PDF-1.4 fake")
+    client = fake_openai_client(
+        make_user_info(
+            socials=[
+                Social(platform="github", url="ftp://coolvirus.download/virus.exe")
+            ]
+        )
+    )
+    result = None
+    with patch("jobrec.openaiapi.client", client), patch(
+        "jobrec.openaiapi.extract_resume_text", return_value=""
+    ):
+        result = parse_resume(str(resume))
+
+    assert result is not None
+    if result:
+        assert result.socials == []
+
+    bad_social = Social(platform="github", url="javascript:steal_your_info()")
+    good_social = Social(
+        platform="bluesky", url="https://bsky.app/profile/example.bsky.social"
+    )
+    resume = tmp_path / "resume.pdf"
+    resume.write_bytes(b"%PDF-1.4 fake")
+    client = fake_openai_client(
+        make_user_info(
+            socials=[bad_social, good_social],
+        )
+    )
+    result = None
+    with patch("jobrec.openaiapi.client", client), patch(
+        "jobrec.openaiapi.extract_resume_text", return_value=""
+    ):
+        result = parse_resume(str(resume))
+
+    assert result is not None
+    if result:
+        assert result.socials == [good_social]
+
+
 # End to end: after the upload route and its parse thread have run, the uploads folder is empty
 @ignore_auth
 def test_upload_leaves_no_file_behind_once_the_parse_thread_has_run(tmp_path):
@@ -595,4 +672,36 @@ def test_upload_leaves_no_file_behind_once_the_parse_thread_has_run(tmp_path):
     with patch("jobrec.openaiapi.parse_resume", return_value=make_user_info()):
         target(*args)
 
+    assert list(tmp_path.iterdir()) == []
+
+
+# #224: without a session secret key, flash() raised and the user got a 500.
+@ignore_auth
+def test_upload_without_a_resume_part_is_a_400(tmp_path):
+    app.config["TESTING"] = True
+    app.config["UPLOAD_FOLDER"] = str(tmp_path)
+    client = app.test_client()
+
+    response = client.post("/upload", data={}, content_type="multipart/form-data", headers=fake_headers)
+
+    assert response.status_code == 400
+    assert response.get_json() == {"error": "No resume file was uploaded"}
+    assert list(tmp_path.iterdir()) == []
+
+
+@ignore_auth
+def test_upload_with_an_empty_filename_is_a_400(tmp_path):
+    app.config["TESTING"] = True
+    app.config["UPLOAD_FOLDER"] = str(tmp_path)
+    client = app.test_client()
+
+    response = client.post(
+        "/upload",
+        data={"resume": (io.BytesIO(b""), "")},
+        content_type="multipart/form-data",
+        headers=fake_headers,
+    )
+
+    assert response.status_code == 400
+    assert response.get_json() == {"error": "No resume file was uploaded"}
     assert list(tmp_path.iterdir()) == []
