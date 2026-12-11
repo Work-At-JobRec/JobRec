@@ -132,3 +132,37 @@ def test_tc008_non_resume_pdf(engine, tmp_path, monkeypatch):
     client.files.delete.assert_called_once_with("fixture")
     detector.assert_not_called()
     assert sd.get_skill_catalog(engine) == []
+
+
+@pytest.mark.parametrize("limit", [2, 3], ids=["full-blank-batch", "mixed-batch"])
+def test_blank_descriptions_do_not_block_later_listings(engine, monkeypatch, limit):
+    """#256: blank entries finish locally, even if they fill the first batch."""
+    now = datetime.now(timezone.utc)
+    with Session(engine) as session:
+        for i, description in enumerate(["", "  \t\n", "Python required"]):
+            session.add(JobListingTable(
+                dedupe_key=f"queue-{i}", source="fixture", title="Developer",
+                company_name="Example", application_url=f"https://example.org/{i}",
+                description=description, scraped_at=now, first_seen_at=now,
+                last_seen_at=now, updated_at=now, skills_pending=True,
+            ))
+            session.flush()
+        session.commit()
+
+    detect = MagicMock(return_value=([], [
+        sd.DiscoveredSkill(skill_name="Python", proficiency_level=3)
+    ]))
+    monkeypatch.setattr("jobrec.listing_skill_extractor.detect_document_skills", detect)
+    first = extract_pending_listing_skills(engine, limit=limit)
+    assert (first.processed, first.failed, first.pending) == (limit, 0, 3 - limit)
+    if limit == 2:
+        detect.assert_not_called()
+        second = extract_pending_listing_skills(engine, limit=limit)
+        assert (second.processed, second.failed, second.pending) == (1, 0, 0)
+    detect.assert_called_once()
+    assert detect.call_args.args[0] == "Python required"
+    with Session(engine) as session:
+        keys = session.scalars(
+            select(JobListingTable.dedupe_key).join(sd.ListingSkillTable)
+        ).all()
+        assert keys == ["queue-2"]

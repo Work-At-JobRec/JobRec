@@ -63,13 +63,18 @@ def extract_pending_listing_skills(
     for dedupe_key, description in pending:
         start_time = time.perf_counter_ns()
         try:
-            catalog = get_skill_catalog(engine)
-            matched, discovered = detect_document_skills(
-                description,
-                catalog,
-                document_type="job listing",
-                candidate_cap=candidate_cap,
-            )
+            if description.strip():
+                catalog = get_skill_catalog(engine)
+                matched, discovered = detect_document_skills(
+                    description,
+                    catalog,
+                    document_type="job listing",
+                    candidate_cap=candidate_cap,
+                )
+            else:
+                # No text to analyze. Use the same guarded save as normal rows
+                # so blank descriptions cannot monopolize the next batch.
+                matched, discovered = [], []
             saved = save_listing_skill_analysis(
                 engine, dedupe_key, description, matched, discovered
             )
