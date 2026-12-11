@@ -1,19 +1,38 @@
 # Weekly dependency updates, an action from our SBOM project reflection: keep the
 # packages in doc/SBOM.json on fixed versions instead of upgrading by hand.
+# Each ecosystem gets one grouped PR for minor and patch updates, so a weekly run
+# opens at most three PRs (every merge to main redeploys production). Major
+# versions are skipped, also for security fixes; a vulnerability that needs one
+# still shows up in doc/vulnerability-report.txt, and gets its own issue and PR.
 version: 2
 updates:
   - package-ecosystem: "pip"
     directory: "/app"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    groups:
+      python:
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "npm"
     directory: "/frontend"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    groups:
+      frontend:
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    groups:
+      actions:
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
