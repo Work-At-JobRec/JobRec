@@ -13,7 +13,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Configure AWS Credentials
-              uses: aws-actions/configure-aws-credentials@v6.3.0
+              uses: aws-actions/configure-aws-credentials@v6.3.2
               with:
                 role-to-assume: arn:aws:iam::853255354248:role/github-actions-access
                 aws-region: us-east-2
