@@ -25,7 +25,7 @@ jobs:
                     jobrec_envars
                 name-transformation: uppercase
             - name: Set Up Python
-              uses: actions/setup-python@v3
+              uses: actions/setup-python@v7
               with:
                   python-version: "3.11"
             - name: Generate env file
