@@ -19,7 +19,7 @@ jobs:
                 aws-region: us-east-2
             - uses: actions/checkout@v4
             - name: Get AWS secrets
-              uses: aws-actions/aws-secretsmanager-get-secrets@v3
+              uses: aws-actions/aws-secretsmanager-get-secrets@v4
               with:
                 secret-ids: |
                     jobrec_envars
